@@ -1,611 +1,831 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Personal sourcing and dedicated professional representation for international property decisions.">
-  <meta name="theme-color" content="#17263c">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%2317263c'/%3E%3Ctext x='50' y='68' font-family='Georgia' font-size='58' text-anchor='middle' fill='%23d3bd8b'%3ER%3C/text%3E%3C/svg%3E">
-  <title>RENOWA GROUP | Personal Property Representation</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <style>
-    :root {
-      --navy: #17263c;
-      --navy-deep: #111e31;
-      --cream: #f4f0e7;
-      --warm: #e9e3d7;
-      --gold: #d3bd8b;
-      --gold-dark: #9b824b;
-      --ink: #202c40;
-      --muted: #626b70;
-      --line: #cfc8ba;
-      --serif: "Playfair Display", Georgia, serif;
-      --sans: "DM Sans", Arial, sans-serif;
-    }
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
-    body { margin: 0; background: var(--cream); color: var(--ink); font-family: var(--sans); }
-    a { color: inherit; text-decoration: none; }
-    button, input, select, textarea { font: inherit; }
-    .site-header { position: sticky; top: 0; z-index: 100; min-height: 82px; background: var(--navy); color: var(--cream); border-bottom: 1px solid #ffffff20; }
-    .nav-wrap { width: min(1370px, calc(100% - 48px)); min-height: 82px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-    .brand { display: flex; flex: 0 0 auto; flex-direction: column; line-height: 1; }
-    .brand strong { font: 600 25px var(--serif); letter-spacing: .16em; }
-    .brand small { margin-top: 8px; color: var(--gold); font-size: 8px; letter-spacing: .36em; }
-    .desktop-nav { display: flex; align-items: center; gap: 23px; font-size: 12px; letter-spacing: .04em; }
-    .desktop-nav a, .nav-drop > button { color: #e8e4da; transition: color .2s; }
-    .desktop-nav a:hover, .nav-drop > button:hover { color: var(--gold); }
-    .nav-drop { position: relative; }
-    .nav-drop > button { padding: 12px 0; border: 0; background: transparent; cursor: pointer; font-size: 12px; }
-    .drop-panel { position: absolute; top: 100%; left: -14px; z-index: 5; display: none; min-width: 220px; max-height: 70vh; overflow: auto; padding: 12px; background: var(--cream); color: var(--ink); box-shadow: 0 16px 30px #101b2b33; }
-    .nav-drop:hover .drop-panel, .nav-drop:focus-within .drop-panel { display: grid; gap: 3px; }
-    .drop-panel a { padding: 8px; }
-    .drop-panel a:hover { background: var(--warm); color: var(--ink); }
-    .primary-link, .primary-button { display: inline-flex; align-items: center; justify-content: center; gap: 12px; border: 1px solid var(--gold); background: var(--gold); color: var(--navy); padding: 14px 20px; font-size: 10px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; transition: .2s; }
-    .primary-link:hover, .primary-button:hover { transform: translateY(-2px); background: #e2d2ad; color: var(--navy); }
-    .mobile-consult { display: none; }
-    .menu-button { display: none; border: 1px solid #596476; background: transparent; color: var(--cream); padding: 9px 12px; font-size: 20px; }
-    .mobile-nav { display: none; padding: 8px 22px 20px; border-top: 1px solid #ffffff20; background: var(--navy); }
-    .mobile-nav.is-open { display: grid; }
-    .mobile-nav a { padding: 12px 3px; border-bottom: 1px solid #ffffff20; color: var(--cream); font-size: 13px; }
-    .mobile-nav .mobile-sub { padding-left: 18px; color: #c8cbd0; font-size: 12px; }
-    .hero { position: relative; display: flex; min-height: 650px; align-items: flex-end; overflow: hidden; background: #26384c; color: var(--cream); }
-    .hero::before { position: absolute; inset: 0; background: linear-gradient(90deg, #0f1b43e0 0%, #0f1b438c 48%, #0f1b4318 100%), linear-gradient(0deg, #0f1b4366, transparent 55%); content: ""; }
-    .hero-image { position: absolute; inset: 0; background-image: url("https://images.pexels.com/photos/323780/pexels-photo-323780.jpeg?auto=compress&cs=tinysrgb&w=2200"); background-position: center; background-size: cover; }
-    .hero-inner { position: relative; width: min(1200px, calc(100% - 48px)); margin: 0 auto 78px; }
-    .eyebrow { display: flex; align-items: center; gap: 12px; color: #bba574; font-size: 10px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; }
-    .eyebrow::before { width: 30px; height: 1px; background: currentColor; content: ""; }
-    h1, h2, h3, p { margin-top: 0; }
-    .hero h1 { max-width: 790px; margin: 24px 0; font: 500 clamp(48px, 7vw, 92px)/1.02 var(--serif); letter-spacing: -.035em; }
-    .hero-copy { max-width: 520px; margin-bottom: 28px; color: #e2dfd8; font-size: 15px; line-height: 1.8; }
-    .hero-meta { display: flex; align-items: center; gap: 20px; margin-top: 55px; color: var(--gold); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; }
-    .hero-meta span { width: 50px; height: 1px; background: var(--gold); }
-    .content-wrap { width: min(1200px, calc(100% - 48px)); margin: auto; }
-    .section { padding: 94px 0; }
-    .section-warm { background: var(--warm); }
-    .section-dark { background: var(--navy); color: var(--cream); }
-    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 48px; margin-bottom: 42px; }
-    .section-head h2, .editorial-title { max-width: 660px; margin: 15px 0 0; font: 500 clamp(35px, 5vw, 58px)/1.08 var(--serif); letter-spacing: -.025em; }
-    .section-head > p { max-width: 400px; margin-bottom: 0; color: var(--muted); font-size: 14px; line-height: 1.8; }
-    .section-dark .section-head > p { color: #c6c8c5; }
-    .intro-grid { display: grid; grid-template-columns: .9fr 1.1fr; align-items: start; gap: 85px; }
-    .intro-copy { font: 500 clamp(23px, 3vw, 34px)/1.45 var(--serif); }
-    .body-copy { color: var(--muted); font-size: 14px; line-height: 1.9; }
-    .body-copy p:last-child { margin-bottom: 0; }
-    .text-link { display: inline-flex; align-items: center; gap: 13px; padding-bottom: 8px; border-bottom: 1px solid #bba574; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; }
-    .text-link span { color: #aa925d; font-size: 17px; }
-    .service-grid { display: grid; grid-template-columns: repeat(2, 1fr); border-top: 1px solid var(--line); }
-    .service-card { display: grid; grid-template-columns: 48px 1fr 24px; align-items: start; gap: 17px; padding: 28px 28px 28px 0; border-bottom: 1px solid var(--line); }
-    .service-card:nth-child(odd) { border-right: 1px solid var(--line); }
-    .service-card:nth-child(even) { padding-left: 28px; }
-    .service-card:hover h3 { color: var(--gold-dark); }
-    .item-number { color: #aa925d; font: 16px var(--serif); }
-    .service-card h3 { margin: 0 0 9px; font: 500 23px var(--serif); }
-    .service-card p { margin: 0; color: #687078; font-size: 13px; line-height: 1.7; }
-    .card-arrow { color: #aa925d; font-size: 20px; }
-    .market-grid { display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid #526073; border-left: 1px solid #526073; }
-    .market-card { min-height: 144px; padding: 19px; border-right: 1px solid #526073; border-bottom: 1px solid #526073; transition: background .2s; }
-    .market-card:hover { background: #22344c; color: var(--cream); }
-    .market-card small { color: var(--gold); font-size: 9px; letter-spacing: .13em; text-transform: uppercase; }
-    .market-card strong { display: block; margin: 10px 0; font: 500 22px var(--serif); }
-    .market-card span { display: block; color: #c2c7ca; font-size: 11px; line-height: 1.7; }
-    .market-note { margin: 22px 0 0; color: #bfc4c7; font-size: 12px; line-height: 1.7; }
-    .visual-split { display: grid; min-height: 500px; grid-template-columns: 1.08fr .92fr; }
-    .visual-panel { min-height: 390px; background: url("https://images.pexels.com/photos/323780/pexels-photo-323780.jpeg?auto=compress&cs=tinysrgb&w=1600") center/cover; }
-    .visual-copy { display: flex; flex-direction: column; justify-content: center; padding: 60px clamp(32px, 7vw, 100px); background: var(--warm); }
-    .visual-copy h2 { margin: 22px 0; font: 500 clamp(34px, 4.2vw, 55px)/1.1 var(--serif); }
-    .visual-copy p { max-width: 470px; margin-bottom: 26px; color: #687078; font-size: 14px; line-height: 1.85; }
-    .steps { display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid #526073; }
-    .step { min-height: 180px; margin-right: 18px; padding: 22px 16px 0 0; border-right: 1px solid #526073; }
-    .step:last-child { border: 0; }
-    .step b { color: var(--gold); font: 500 30px var(--serif); }
-    .step h3 { margin: 17px 0 9px; font: 500 18px var(--serif); }
-    .step p { color: #c2c7ca; font-size: 12px; line-height: 1.7; }
-    .cta-band { padding: 62px 0; background: var(--gold); color: var(--navy); }
-    .cta-inner { display: flex; align-items: center; justify-content: space-between; gap: 28px; }
-    .cta-inner h2 { max-width: 670px; margin: 0; font: 500 clamp(30px, 4vw, 46px)/1.12 var(--serif); }
-    .primary-button.dark { border-color: var(--navy); background: var(--navy); color: var(--cream); }
-    .page-hero { position: relative; overflow: hidden; padding: 92px 0 82px; background: var(--navy); color: var(--cream); }
-    .page-hero::after { position: absolute; top: -150px; right: -70px; width: 400px; height: 400px; border: 1px solid #d3bd8b38; border-radius: 50%; box-shadow: 0 0 0 50px #d3bd8b09, 0 0 0 100px #d3bd8b08; content: ""; }
-    .page-hero .content-wrap { position: relative; z-index: 1; }
-    .page-hero h1 { max-width: 850px; margin: 23px 0 17px; font: 500 clamp(42px, 6vw, 72px)/1.08 var(--serif); }
-    .page-hero p { max-width: 640px; margin-bottom: 0; color: #d1d4d5; font-size: 15px; line-height: 1.8; }
-    .breadcrumb { margin-top: 40px; color: #bba574; font-size: 10px; letter-spacing: .14em; text-transform: uppercase; }
-    .detail-grid { display: grid; grid-template-columns: 1.15fr .85fr; align-items: start; gap: 75px; }
-    .detail-copy h2 { margin: 0 0 20px; font: 500 35px/1.15 var(--serif); }
-    .detail-copy p, .detail-aside p { color: var(--muted); font-size: 14px; line-height: 1.9; }
-    .detail-aside { padding-left: 30px; border-left: 1px solid var(--line); }
-    .detail-aside h3 { margin-bottom: 16px; font: 500 24px var(--serif); }
-    .detail-points { margin: 26px 0 0; padding: 0; list-style: none; }
-    .detail-points li { display: flex; gap: 12px; padding: 15px 0; border-top: 1px solid var(--line); font-size: 13px; line-height: 1.7; }
-    .detail-points li::before { color: #aa925d; content: "—"; }
-    .country-cities { display: grid; grid-template-columns: repeat(3, 1fr); margin: 30px 0; border-top: 1px solid var(--line); }
-    .city { padding: 19px 9px; border-bottom: 1px solid var(--line); font: 500 19px var(--serif); }
-    .market-status { display: inline-block; margin: 8px 0 15px; padding: 8px 11px; background: #e6ddc9; color: var(--gold-dark); font-size: 9px; letter-spacing: .13em; text-transform: uppercase; }
-    .empty-project { padding: 68px 30px; border: 1px solid #d6cdbd; background: var(--warm); text-align: center; }
-    .seal { display: grid; width: 62px; height: 62px; margin: 0 auto 20px; place-items: center; border: 1px solid #bba574; border-radius: 50%; color: var(--gold-dark); font: 24px var(--serif); }
-    .empty-project h2 { margin: 10px 0; font: 500 35px var(--serif); }
-    .empty-project p { max-width: 510px; margin: 0 auto; color: #687078; font-size: 14px; line-height: 1.8; }
-    .team-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .team-card { display: flex; min-height: 260px; flex-direction: column; justify-content: space-between; padding: 22px; border: 1px solid #d6cdbd; background: var(--warm); }
-    .portrait-placeholder { display: grid; height: 95px; place-items: center; border: 1px dashed #b9ae9c; color: #8b826f; font-size: 9px; letter-spacing: .14em; text-align: center; text-transform: uppercase; }
-    .team-card h3 { margin: 18px 0 5px; font: 500 21px var(--serif); }
-    .team-card p { margin: 0; color: #687078; font-size: 11px; line-height: 1.7; }
-    .contact-layout { display: grid; grid-template-columns: .76fr 1.24fr; gap: 70px; }
-    .contact-aside h2 { margin: 20px 0; font: 500 38px/1.14 var(--serif); }
-    .contact-aside p { color: #c9ced0; font-size: 14px; line-height: 1.8; }
-    .contact-note { margin-top: 30px; padding-top: 20px; border-top: 1px solid #526073; color: var(--gold) !important; font-size: 12px !important; }
-    .form-card { padding: 32px; background: var(--cream); color: var(--ink); }
-    .form-card h2 { margin-bottom: 5px; font: 500 30px var(--serif); }
-    .form-intro { margin: 0 0 22px; color: #687078; font-size: 12px; line-height: 1.7; }
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
-    .field { display: flex; min-width: 0; flex-direction: column; gap: 7px; }
-    .field.full { grid-column: 1 / -1; }
-    .field label { font-size: 9px; letter-spacing: .1em; text-transform: uppercase; }
-    .field input, .field select, .field textarea { width: 100%; padding: 11px; border: 1px solid #d2cbbc; border-radius: 0; outline: none; background: #fbf9f3; color: var(--ink); font-size: 13px; }
-    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--gold-dark); box-shadow: 0 0 0 2px #d3bd8b45; }
-    .field textarea { min-height: 95px; resize: vertical; }
-    .consent { display: flex; align-items: flex-start; gap: 9px; margin: 17px 0; color: #687078; font-size: 11px; line-height: 1.6; }
-    .consent input { flex: 0 0 auto; margin-top: 3px; accent-color: var(--navy); }
-    .consent a { text-decoration: underline; }
-    .form-error, .form-success { margin: 13px 0; padding: 14px; font-size: 12px; line-height: 1.6; }
-    .form-error { border-left: 3px solid #9f3933; background: #f4e4e1; color: #762d28; }
-    .form-success { border-left: 3px solid #617b62; background: #e5eadf; color: #293c2a; }
-    .form-submit { width: 100%; cursor: pointer; }
-    .legal-copy { max-width: 830px; }
-    .legal-copy p { color: var(--muted); font-size: 14px; line-height: 1.9; }
-    .legal-warning { padding: 14px 16px; border-left: 3px solid var(--gold-dark); background: var(--warm); color: var(--ink) !important; }
-    .site-footer { padding: 66px 0 24px; background: var(--navy-deep); color: var(--cream); }
-    .footer-grid { display: grid; grid-template-columns: 1.4fr .8fr .8fr 1fr; gap: 38px; padding-bottom: 45px; }
-    .footer-brand p { max-width: 280px; margin-top: 20px; color: #bfc4c7; font-size: 12px; line-height: 1.8; }
-    .site-footer h3 { margin: 0 0 17px; color: var(--gold); font-size: 9px; letter-spacing: .18em; text-transform: uppercase; }
-    .footer-links { display: grid; gap: 11px; color: #d0d3d2; font-size: 11px; }
-    .footer-links a:hover { color: var(--gold); }
-    .footer-bottom { display: flex; justify-content: space-between; gap: 18px; padding-top: 18px; border-top: 1px solid #354254; color: #aeb5b8; font-size: 10px; }
-    .footer-legal { display: flex; flex-wrap: wrap; gap: 16px; }
-    .notice { margin: 0; padding: 11px 20px; background: #eee6d5; color: #4d483e; font-size: 11px; text-align: center; }
-    [hidden] { display: none !important; }
-    @media (max-width: 1050px) {
-      .desktop-nav { gap: 13px; font-size: 11px; }
-      .desktop-nav .hide-tablet { display: none; }
-      .market-grid { grid-template-columns: repeat(2, 1fr); }
-      .market-card { min-height: 120px; }
-      .footer-grid { gap: 24px; }
-    }
-    @media (max-width: 760px) {
-      .site-header, .nav-wrap { min-height: 70px; }
-      .nav-wrap, .content-wrap, .hero-inner { width: calc(100% - 38px); }
-      .desktop-nav { display: none; }
-      .menu-button { display: block; }
-      .brand strong { font-size: 22px; }
-      .primary-link { padding: 10px 11px; gap: 7px; font-size: 9px; letter-spacing: .05em; }
-      .desktop-consult { display: none; }
-      .mobile-consult { display: inline; }
-      .hero { min-height: 600px; }
-      .hero-inner { margin-bottom: 48px; }
-      .hero h1 { font-size: clamp(44px, 12vw, 58px); }
-      .section { padding: 68px 0; }
-      .section-head, .cta-inner { align-items: flex-start; flex-direction: column; gap: 24px; }
-      .intro-grid, .detail-grid, .visual-split, .contact-layout { grid-template-columns: 1fr; gap: 34px; }
-      .service-grid { grid-template-columns: 1fr; }
-      .service-card, .service-card:nth-child(even) { padding: 23px 0; border-right: 0; }
-      .visual-panel { min-height: 330px; }
-      .visual-copy { padding: 48px 25px; }
-      .steps { grid-template-columns: repeat(2, 1fr); row-gap: 22px; }
-      .step { min-height: 145px; }
-      .page-hero { padding: 72px 0 62px; }
-      .page-hero::after { right: -230px; }
-      .country-cities { grid-template-columns: 1fr 1fr; }
-      .team-grid { grid-template-columns: 1fr 1fr; }
-      .detail-aside { padding: 25px 0 0; border-top: 1px solid var(--line); border-left: 0; }
-      .contact-layout { gap: 34px; }
-      .form-card { padding: 25px 18px; }
-      .footer-grid { grid-template-columns: 1fr 1fr; gap: 30px 18px; }
-      .footer-brand { grid-column: 1 / -1; }
-      .footer-bottom { flex-direction: column; }
-    }
-    @media (max-width: 480px) {
-      .nav-wrap { gap: 10px; }
-      .brand small { font-size: 7px; }
-      .hero h1 { font-size: 45px; }
-      .hero-copy { font-size: 13px; }
-      .market-card { padding: 14px; }
-      .market-card strong { font-size: 19px; }
-      .steps, .team-grid { grid-template-columns: 1fr; }
-      .step { min-height: 0; margin: 0; padding-bottom: 18px; border-right: 0; border-bottom: 1px solid #526073; }
-      .form-grid { grid-template-columns: 1fr; }
-      .field.full { grid-column: auto; }
-      .empty-project { padding: 45px 18px; }
-      .footer-grid { grid-template-columns: 1fr 1fr; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Renowa Group | International Property. Personally Represented.</title>
+<meta name="description" content="Renowa Group is an international real estate agency offering personal assistance with buying, selling and renting residential and commercial property across ten core markets.">
+<meta name="robots" content="index, follow">
+<!-- Set your real domain here once confirmed: <link rel="canonical" href="https://YOUR-DOMAIN/"> -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Renowa Group | International Property. Personally Represented.">
+<meta property="og:description" content="Personal international real estate services: buy, sell, rent and commercial property through dedicated consultants.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=70">
+<meta name="theme-color" content="#111C2C">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23111C2C'/%3E%3Ctext x='32' y='44' font-size='36' text-anchor='middle' fill='%23D0B783' font-family='serif'%3ER%3C/text%3E%3C/svg%3E">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Renowa Group","legalName":"RENOVA ESTATES LTD","description":"International real estate brokerage and property services.","email":"contact@renowagroup.com","telephone":"+44 7888 668792","address":{"@type":"PostalAddress","streetAddress":"Accrida Regus House, Admirals Park, Victory Way","addressLocality":"Dartford","postalCode":"DA2 6QD","addressCountry":"GB"}}</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+<style>
+/* ============ DESIGN TOKENS ============ */
+:root{
+  --navy:#111C2C; --gold:#D0B783; --ivory:#F6F3ED; --charcoal:#272B30; --white:#fff;
+  --gold-dark:#a88f58; --line:rgba(17,28,44,.12);
+  --serif:'Cormorant Garamond',Georgia,serif; --sans:'Inter',system-ui,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);color:var(--charcoal);background:var(--white);font-weight:400;line-height:1.7;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4,h5{font-family:var(--serif);color:var(--navy);font-weight:500;line-height:1.12;letter-spacing:-.01em}
+h1{font-size:clamp(2.6rem,6vw,4.8rem)} h2{font-size:clamp(2rem,4vw,3.1rem)} h3{font-size:1.7rem} h4{font-size:1.35rem}
+a{color:var(--navy)} a:hover{color:var(--gold-dark)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:0;background:var(--gold);color:var(--navy);padding:.6rem 1rem;z-index:2000}
+.skip:focus{left:0}
+.section{padding:clamp(4rem,8vw,7rem) 0}
+.bg-ivory{background:var(--ivory)} .bg-navy{background:var(--navy);color:#dfe3ea} .bg-navy h2,.bg-navy h3,.bg-navy h4{color:#fff}
+.eyebrow{font-size:.74rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold-dark);font-weight:500;display:block;margin-bottom:1rem}
+.bg-navy .eyebrow,.hero .eyebrow{color:var(--gold)}
+.lead-s{font-size:1.1rem;color:#4b5159;max-width:46rem}
+.bg-navy .lead-s{color:#c3c9d3}
+.rule{width:56px;height:1px;background:var(--gold);margin:1.4rem 0}
+
+/* ============ BUTTONS ============ */
+.btn-rw{border-radius:0;padding:.9rem 1.8rem;font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;font-weight:500;border:1px solid var(--gold);transition:.25s}
+.btn-gold{background:var(--gold);color:var(--navy)} .btn-gold:hover{background:var(--navy);color:var(--gold);border-color:var(--navy)}
+.bg-navy .btn-gold:hover,.hero .btn-gold:hover{background:transparent;color:var(--gold);border-color:var(--gold)}
+.btn-line{background:transparent;color:var(--navy);border-color:var(--navy)} .btn-line:hover{background:var(--navy);color:#fff}
+.btn-line-light{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)} .btn-line-light:hover{background:#fff;color:var(--navy)}
+.link-arrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;font-weight:500;border-bottom:1px solid var(--gold);padding-bottom:3px}
+
+/* ============ HEADER ============ */
+#prog{position:fixed;top:0;left:0;height:2px;width:0;background:var(--gold);z-index:1100;transition:width .1s}
+.navbar{padding:1rem 0;transition:.35s;background:transparent}
+.navbar.solid{padding:.55rem 0}
+.nav-shell{display:flex;align-items:center;width:100%;gap:1rem;transition:.35s;flex-wrap:wrap}
+.brand{display:flex;flex-direction:column;line-height:1;text-decoration:none;flex-shrink:0}
+.brand b{font-family:var(--serif);font-size:1.45rem;color:#fff;letter-spacing:.2em;font-weight:600;line-height:1}
+.brand small{font-family:var(--sans);font-size:.55rem;letter-spacing:.62em;color:var(--gold);margin-top:6px;font-weight:500;line-height:1;padding-left:2px}
+.navbar .nav-link{position:relative;color:#e8ebf0;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;padding:.6rem .8rem!important;white-space:nowrap;font-weight:500;transition:color .25s}
+.navbar .nav-link::after{content:"";position:absolute;left:.8rem;right:.8rem;bottom:.3rem;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.navbar .nav-link:hover,.navbar .nav-link.active,.navbar .nav-link.show{color:var(--gold)}
+.navbar .nav-link:hover::after,.navbar .nav-link.active::after{transform:scaleX(1)}
+.navbar .dropdown-toggle::after{border:0;content:"+";position:static;background:none;height:auto;transform:none;margin-left:.35rem;font-size:.8rem;vertical-align:baseline;display:inline-block;transition:transform .3s}
+.navbar .dropdown-toggle.show::after{transform:rotate(45deg)}
+.btn-nav{background:var(--gold);color:var(--navy);border:1px solid var(--gold);border-radius:50px;padding:.7rem 1.35rem;font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;white-space:nowrap;transition:.3s;text-decoration:none;display:inline-block}
+.btn-nav:hover{background:transparent;color:var(--gold)}
+.dropdown-menu{border-radius:14px;background:rgba(17,28,44,.98);border:1px solid rgba(208,183,131,.25);padding:.6rem;min-width:250px;box-shadow:0 24px 50px rgba(0,0,0,.35);animation:dd .25s ease}
+@keyframes dd{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.dropdown-item{color:#dfe3ea;font-size:.86rem;padding:.55rem .9rem;border-radius:8px;transition:.2s}
+.dropdown-item:hover{background:rgba(208,183,131,.14);color:var(--gold);padding-left:1.2rem}
+.markets-menu{columns:2;column-gap:.5rem;min-width:420px}
+.markets-menu li{break-inside:avoid}
+.team-menu{min-width:320px;padding:.6rem}
+.team-card{display:flex;gap:.9rem;align-items:center;text-decoration:none;padding:.5rem;border-radius:10px;transition:.2s}
+.team-card:hover{background:rgba(208,183,131,.12)}
+.team-card img{width:84px;height:84px;object-fit:cover;border-radius:10px;flex-shrink:0;background:#1b2a42}
+.team-card b{display:block;color:#fff;font-family:var(--serif);font-size:1.15rem;font-weight:500}
+.team-card small{color:#aab2bf;font-size:.78rem;line-height:1.4;display:block}
+.navbar-toggler{border:1px solid rgba(255,255,255,.35);border-radius:10px;padding:.45rem .6rem;margin-left:auto}
+.navbar-toggler-icon{filter:invert(1)}
+@media(min-width:1200px){
+  .nav-shell{flex-wrap:nowrap;padding:.5rem .55rem .5rem 1.7rem;border:1px solid rgba(255,255,255,.16);background:rgba(17,28,44,.38);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-radius:60px}
+  .navbar.solid .nav-shell{background:rgba(17,28,44,.94);border-color:rgba(208,183,131,.28);box-shadow:0 12px 34px rgba(0,0,0,.3)}
+  .navbar-collapse{display:flex!important;flex-basis:auto;flex-grow:1;justify-content:flex-end}
+  .dropdown:hover>.dropdown-menu{display:block}
+  .dropdown-menu{margin-top:0}
+  .dropdown-menu::before{content:"";position:absolute;top:-14px;left:0;right:0;height:14px}
+}
+@media(max-width:1199.98px){
+  .navbar{background:rgba(17,28,44,.97);padding:.75rem 0}
+  .navbar-collapse{width:100%;padding:1rem 0 .5rem;max-height:82vh;overflow:auto}
+  .navbar .nav-link{padding:.8rem .2rem!important;border-bottom:1px solid rgba(255,255,255,.07);font-size:.78rem}
+  .navbar .nav-link::after{display:none}
+  .dropdown-menu{box-shadow:none;border:0;background:rgba(255,255,255,.04);animation:none}
+  .markets-menu{columns:1;min-width:0}
+  .btn-nav{display:block;text-align:center;margin-top:1rem}
+}
+
+/* ============ IMAGES ============ */
+.ph{position:relative;overflow:hidden;background:linear-gradient(135deg,#1b2a42,#111C2C 55%,#2a3a55)}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(17,28,44,.35))}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}
+.ph:hover img{transform:scale(1.04)}
+.r43{aspect-ratio:4/3}.r45{aspect-ratio:4/5}.r169{aspect-ratio:16/9}
+
+/* ============ HERO ============ */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;color:#fff;overflow:hidden;background:var(--navy)}
+.hero .bgimg{position:absolute;inset:0}
+.hero .bgimg img{width:100%;height:100%;object-fit:cover;opacity:.55}
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(17,28,44,.92),rgba(17,28,44,.45));z-index:1}
+.hero .container{position:relative;z-index:2;padding-top:6rem;padding-bottom:4rem}
+.hero h1{color:#fff;max-width:14ch}
+.hero p.sub{max-width:38rem;font-size:1.12rem;color:#d6dbe3}
+.page-hero{position:relative;padding:11rem 0 5rem;background:var(--navy);color:#fff;overflow:hidden}
+.page-hero .bgimg{position:absolute;inset:0}
+.page-hero .bgimg img{width:100%;height:100%;object-fit:cover;opacity:.35}
+.page-hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(17,28,44,.95),rgba(17,28,44,.55));z-index:1}
+.page-hero .container{position:relative;z-index:2}
+.page-hero .form-wrap{color:var(--charcoal)}.page-hero .form-wrap p{color:#4b5159;max-width:none;font-size:.95rem}.page-hero .form-wrap a{color:var(--navy)}
+.adv{display:inline-block;background:var(--gold);color:var(--navy);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;padding:.3rem .8rem;border-radius:50px;margin-bottom:.9rem}
+.ul-gold{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:7px}
+.page-hero h1{color:#fff;font-size:clamp(2.3rem,5vw,3.8rem);max-width:20ch}
+.page-hero p{max-width:40rem;color:#cfd5de;font-size:1.08rem}
+
+/* ============ CARDS ============ */
+.svc-card{position:relative;display:block;color:#fff;text-decoration:none;overflow:hidden;height:100%}
+.svc-card .ph{aspect-ratio:3/4}
+.svc-card .txt{position:absolute;left:0;right:0;bottom:0;padding:1.6rem;z-index:2}
+.svc-card h3{color:#fff;font-size:1.65rem}
+.svc-card p{font-size:.9rem;color:#d3d8e0;margin-bottom:.8rem}
+.svc-card .go{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.svc-card .ph::after{background:linear-gradient(180deg,rgba(17,28,44,0) 25%,rgba(17,28,44,.92))}
+.country-card{display:block;text-decoration:none;color:inherit}
+.country-card .ph{aspect-ratio:4/3}
+.country-card h4{margin:1rem 0 .15rem;transition:.2s}
+.country-card:hover h4{color:var(--gold-dark)}
+.country-card .cities{font-size:.85rem;color:#666d76}
+.feature{padding:2rem;border:1px solid var(--line);background:#fff;height:100%;transition:.3s}
+.feature:hover{border-color:var(--gold);transform:translateY(-3px)}
+.feature .ic{width:44px;height:44px;color:var(--gold-dark);margin-bottom:1rem}
+.num{font-family:var(--serif);font-size:3.2rem;color:var(--gold);line-height:1}
+.step{position:relative;padding:0 0 2.2rem 4.5rem;border-left:1px solid rgba(208,183,131,.45);margin-left:1.4rem}
+.step:last-child{border-color:transparent;padding-bottom:0}
+.step .n{position:absolute;left:-1.45rem;top:-.2rem;width:2.9rem;height:2.9rem;border-radius:50%;background:var(--navy);border:1px solid var(--gold);color:var(--gold);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:1.15rem}
+.bg-navy .step .n{background:var(--navy)}
+.step h4{margin-bottom:.3rem}
+.step p{margin:0}
+.agent .ph{aspect-ratio:4/5;display:flex;align-items:center;justify-content:center}
+.agent .silh{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:rgba(208,183,131,.35)}
+.tag{display:inline-block;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;border:1px solid var(--line);padding:.25rem .6rem;margin:0 .3rem .3rem 0;color:#555}
+.pending{font-style:italic;color:#8a8f97}
+.check-list{list-style:none;padding:0}
+.check-list li{padding:.65rem 0 .65rem 2rem;border-bottom:1px solid var(--line);position:relative}
+.check-list li::before{content:"";position:absolute;left:0;top:1.15rem;width:12px;height:6px;border-left:1.5px solid var(--gold-dark);border-bottom:1.5px solid var(--gold-dark);transform:rotate(-45deg)}
+.notice{border-left:3px solid var(--gold);background:var(--ivory);padding:1.2rem 1.4rem;font-size:.95rem}
+.cta-band{background:var(--navy);color:#fff;text-align:center;position:relative;overflow:hidden}
+.cta-band h2{color:#fff;max-width:20ch;margin:0 auto 1rem}
+
+/* ============ FORMS ============ */
+.form-wrap{background:#fff;border:1px solid var(--line);padding:clamp(1.5rem,4vw,2.8rem)}
+.form-control,.form-select{border-radius:0;border-color:#cfd3d9;padding:.75rem .9rem}
+.form-control:focus,.form-select:focus{border-color:var(--gold-dark);box-shadow:0 0 0 .2rem rgba(208,183,131,.3)}
+.form-label{font-size:.8rem;letter-spacing:.06em;font-weight:500;margin-bottom:.3rem}
+.choice{border:1px solid var(--line);background:#fff;padding:.9rem 1rem;text-align:left;width:100%;transition:.2s;font-size:.95rem}
+.choice:hover{border-color:var(--gold-dark)}
+.choice.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.hp{position:absolute;left:-9999px;opacity:0}
+
+/* ============ FOOTER ============ */
+footer{background:#0b1320;color:#aab2bf;padding:5rem 0 2rem;font-size:.92rem}
+footer h5{font-family:var(--sans);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:1.1rem;font-weight:500}
+footer a{color:#aab2bf;text-decoration:none;display:block;padding:.2rem 0} footer a:hover{color:var(--gold)}
+footer .brand{display:inline-flex}
+.legal{border-top:1px solid rgba(255,255,255,.1);margin-top:3rem;padding-top:1.5rem;font-size:.82rem}
+.legal a{display:inline-block;margin-right:1.2rem}
+
+/* ============ COOKIE ============ */
+#cookie{position:fixed;left:1rem;right:1rem;bottom:1rem;max-width:620px;background:var(--navy);color:#dfe3ea;padding:1.2rem 1.4rem;z-index:1500;border:1px solid rgba(208,183,131,.4);font-size:.88rem;display:none}
+#cookie a{color:var(--gold)}
+
+/* ============ MOTION ============ */
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.ph img,.feature{transition:none}html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
-  <div id="app"></div>
-  <script>
-    "use strict";
+<a class="skip" href="#main">Skip to content</a>
 
-    /*
-      RENOWA GROUP — single-file website
-      GitHub Pages is static hosting. To deliver real enquiries, deploy the
-      Renowa API separately, enable CORS for your GitHub Pages domain, and set
-      API_BASE_URL below to the API server's origin (without a trailing slash).
-      Leave it blank until you have a hosted API; the form will explain that it
-      is not connected and will not pretend to have received a message.
-    */
-    const API_BASE_URL = "";
-    const API_ENDPOINT = "/api/enquiries";
-    const HERO_IMAGE = "https://images.pexels.com/photos/323780/pexels-photo-323780.jpeg?auto=compress&cs=tinysrgb&w=2200";
-    const markets = [
-      { name: "United Arab Emirates", slug: "uae", cities: ["Dubai", "Abu Dhabi"], intro: "For plans in Dubai or Abu Dhabi, we begin with how you intend to use the property and what a successful move would mean to you. From there, we coordinate a local conversation around the brief." },
-      { name: "Spain", slug: "spain", cities: ["Madrid", "Valencia", "Málaga"], intro: "Madrid, Valencia and Málaga can mean very different things to a property search. We start with your reason for considering Spain, then shape a private brief around the places and priorities that matter to you." },
-      { name: "Japan", slug: "japan", cities: ["Tokyo", "Osaka", "Fukuoka"], intro: "Whether your plans point to Tokyo, Osaka or Fukuoka, the first step is understanding the role a property should play in your next chapter. We coordinate relevant local expertise around that conversation." },
-      { name: "United States", slug: "usa", cities: ["Miami", "Dallas", "Austin"], intro: "Miami, Dallas and Austin are distinct destinations for an international property brief. We learn what is drawing you to the United States and coordinate sourcing around your intended use and timing." },
-      { name: "China", slug: "china", cities: ["Shanghai", "Shenzhen", "Beijing"], intro: "A brief in Shanghai, Shenzhen or Beijing starts with the details that are personal to you: purpose, location and the people involved in the decision. We bring those priorities into a focused conversation with local expertise." },
-      { name: "Greece", slug: "greece", cities: ["Athens", "Thessaloniki", "Crete"], intro: "From Athens and Thessaloniki to Crete, your plans for Greece deserve a brief shaped by how you want to use the property. We coordinate the next conversation around your priorities and the relevant local perspective." },
-      { name: "Thailand", slug: "thailand", cities: ["Bangkok", "Phuket", "Chiang Mai"], intro: "Bangkok, Phuket and Chiang Mai offer different settings for a property decision. We first understand your intended use and timing, then coordinate a considered conversation around your requirements." },
-      { name: "United Kingdom", slug: "uk", cities: ["London", "Manchester", "Birmingham"], intro: "A property brief for London, Manchester or Birmingham begins with your individual plans, not a public list of available homes. We clarify the priorities and coordinate relevant local professional support." },
-      { name: "Portugal", slug: "portugal", cities: ["Lisbon", "Porto", "Algarve"], intro: "For Lisbon, Porto or the Algarve, we begin by learning what brings Portugal into your plans and how you expect to use the property. Your representative coordinates the brief and relevant local expertise." },
-      { name: "Poland", slug: "poland", cities: ["Warsaw", "Kraków", "Wrocław"], intro: "Whether you are considering Warsaw, Kraków or Wrocław, we shape the conversation around your purpose, timing and preferred location before coordinating local expertise." }
-    ];
-    const services = [
-      { title: "Property purchase", slug: "property-purchase", type: "buy", summary: "A dedicated representative to source, assess and negotiate around your brief.", description: "Buy with a clear brief, considered choices and an experienced representative on your side. Renowa Group coordinates the search, due diligence and local expertise around your priorities.", details: ["Private sourcing shaped around your criteria", "Independent coordination of local specialists", "Offer strategy, negotiation and transaction guidance"] },
-      { title: "Property sales", slug: "property-sales", type: "sell", summary: "Thoughtful positioning and representation for owners preparing to sell.", description: "A considered sale begins with understanding the asset, the audience and the right route to market. We coordinate a focused representation plan with trusted local partners.", details: ["Sale-readiness and positioning discussion", "Introductions to relevant local market professionals", "Communication and transaction coordination"] },
-      { title: "Property rentals", slug: "property-rentals", type: "rent", summary: "A more personal route to a home that fits your next chapter.", description: "Relocating or looking for a longer-term home calls for more than a list of options. We help define the brief, source suitable opportunities and coordinate the practical steps.", details: ["Rental brief and location guidance", "Sourcing through a professional network", "Viewing, application and move-in coordination"] },
-      { title: "Commercial real estate", slug: "commercial-real-estate", type: "commercial", summary: "Representation for commercial property decisions across borders.", description: "Commercial decisions require context, discretion and clear coordination. We help articulate the requirement and connect it with appropriate local expertise across our network.", details: ["Occupier and investor requirement definition", "Relevant local introductions and opportunity sourcing", "Negotiation and transaction coordination"] }
-    ];
-    const processSteps = [
-      ["01", "Initial enquiry", "Tell us which service and market you are considering."],
-      ["02", "Personal consultation", "A dedicated representative learns about your objectives and circumstances."],
-      ["03", "Requirement analysis", "We clarify location, budget, property type, timing and other relevant criteria."],
-      ["04", "Property sourcing", "We look for relevant opportunities through professional networks and local relationships."],
-      ["05", "Property presentation", "Suitable opportunities are presented to you personally."],
-      ["06", "Viewings", "Online or in-person viewings can be arranged where available."],
-      ["07", "Negotiation", "Your representative helps coordinate communication and offers within their authorized role."],
-      ["08", "Transaction coordination", "We coordinate relevant professionals and agreed next steps."],
-      ["09", "Completion and follow-up", "Your representative remains your principal contact through the agreed process."]
-    ];
-    const pages = {
-      "/about-us": { title: "Personal representation, across borders.", description: "Renowa Group is an international real estate brokerage built around personal sourcing and dedicated professional representation. Our work begins with listening carefully, then bringing the right people and local context to your decision.", eyebrow: "About Renowa Group" },
-      "/services": { title: "Representation for important property decisions.", description: "From a first conversation to a signed agreement, our services are shaped around the person behind the brief—not a public catalogue of properties.", eyebrow: "Our services" },
-      "/international-markets": { title: "Local perspective. International reach.", description: "Our core market coverage spans ten countries, supported by a wider professional network when a brief calls for it. City coverage describes where we can coordinate expertise, not a promise of a Renowa office or branch.", eyebrow: "International markets" },
-      "/projects": { title: "A portfolio, when it is ready to be shared.", description: "We believe every project shown here should be accurate, approved and useful. That standard comes before filling a page.", eyebrow: "Selected projects" },
-      "/our-team": { title: "People matter more than profiles.", description: "A dedicated point of contact is central to the Renowa approach. Team identities and credentials will be published only when verified and approved.", eyebrow: "Our team" },
-      "/how-it-works": { title: "A clear process. A personal relationship.", description: "Property decisions can cross borders, time zones and unfamiliar systems. We make the work legible and keep the next step clear.", eyebrow: "How it works" },
-      "/contact": { title: "Start with a conversation.", description: "Tell us what you are considering. Your enquiry is handled privately and directed to the right person for a considered follow-up.", eyebrow: "Contact" },
-      "/privacy-policy": { title: "Privacy policy", description: "How Renowa Group handles personal information submitted through this website.", eyebrow: "Legal" },
-      "/cookie-policy": { title: "Cookie policy", description: "Information about cookies and similar technologies used on this website.", eyebrow: "Legal" },
-      "/terms-and-conditions": { title: "Terms and conditions", description: "Terms governing your use of this website and its information.", eyebrow: "Legal" },
-      "/disclaimer": { title: "Disclaimer", description: "Important information about the scope and nature of content on this website.", eyebrow: "Legal" }
-    };
-    const legalCopy = {
-      "/privacy-policy": [
-        "Renowa Group respects the privacy of people who contact us. Information you provide through an enquiry form is used to understand and respond to your request and, where appropriate, coordinate a relevant professional follow-up.",
-        "Please provide only information that is relevant to your enquiry. We may need to share relevant details with carefully selected professional service providers where needed to respond to your request; we do not present this website as a property account or public listing service.",
-        "You may contact us to ask about personal information associated with your enquiry, request a correction, or raise a privacy concern. This page is a general website notice and should be reviewed against the organisation’s operational privacy requirements before publication."
-      ],
-      "/cookie-policy": [
-        "This website may use essential technologies needed for basic site operation and, if enabled, analytics or preference technologies. Non-essential cookies should be activated only in accordance with applicable consent requirements.",
-        "You can manage cookies through your browser settings. Blocking some technologies may affect how parts of the website function. The final cookie inventory and consent mechanism should reflect the tools actually deployed on this site."
-      ],
-      "/terms-and-conditions": [
-        "This website provides general information about Renowa Group and its services. Use of the website does not create an agency, advisory, brokerage or other professional relationship.",
-        "Any services are provided only under separately agreed terms. Information on this website is not an offer, recommendation or substitute for independent legal, financial, tax or property advice.",
-        "You agree not to misuse the website or attempt to disrupt its operation. These terms should be reviewed for the laws and operating entities applicable to the final business."
-      ],
-      "/disclaimer": [
-        "Market coverage on this website describes core countries and city areas where Renowa Group may coordinate sourcing and professional representation. It does not indicate a physical Renowa Group office or branch in each city.",
-        "Property opportunities, local rules, transaction conditions and availability can change. This website does not display live inventory and should not be read as confirmation that any property or service is currently available.",
-        "Information is general and may not be complete or current. Verify material details with qualified local professionals before making a decision."
-      ]
-    };
-    const adapt = {
-      general: "I would like to discuss a property matter.",
-      buy: "I am looking to purchase a property.",
-      sell: "I am considering selling a property.",
-      rent: "I am looking to rent a property.",
-      rent_out: "I am considering renting out a property.",
-      commercial: "I have a commercial property requirement."
-    };
-    const $ = (selector, root = document) => root.querySelector(selector);
-    const esc = (value) => String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
-    const routeHref = (path) => "#"+(path.startsWith("/") ? path : "/"+path);
-    const arrow = '<span aria-hidden="true">↗</span>';
+<!-- ============ HEADER ============ -->
+<div id="prog" aria-hidden="true"></div>
+<nav class="navbar navbar-expand-xl fixed-top" id="nav" aria-label="Main navigation">
+  <div class="container-xxl">
+    <div class="nav-shell">
+    <a class="brand" href="#/" aria-label="Renowa Group home"><b>RENOWA</b><small>GROUP</small></a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="menu">
+      <ul class="navbar-nav ms-auto align-items-xl-center">
+        <li class="nav-item"><a class="nav-link" data-r="" href="#/">Home</a></li>
+        <li class="nav-item"><a class="nav-link" data-r="about" href="#/about">About</a></li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" data-r="services" href="#/services" role="button" data-bs-toggle="dropdown" aria-expanded="false">Services</a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#/services">Services Overview</a></li>
+            <li><a class="dropdown-item" href="#/services/property-purchase">Property Purchase</a></li>
+            <li><a class="dropdown-item" href="#/services/property-sales">Property Sales</a></li>
+            <li><a class="dropdown-item" href="#/services/property-rentals">Property Rentals</a></li>
+            <li><a class="dropdown-item" href="#/services/commercial-real-estate">Commercial Real Estate</a></li>
+          </ul>
+        </li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" data-r="international-markets" href="#/international-markets" role="button" data-bs-toggle="dropdown" aria-expanded="false">Markets</a>
+          <ul class="dropdown-menu markets-menu" id="marketMenu"></ul>
+        </li>
+        <li class="nav-item"><a class="nav-link" data-r="projects" href="#/projects">Projects</a></li>
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" data-r="our-team" href="#/our-team" role="button" data-bs-toggle="dropdown" aria-expanded="false">Our Team</a>
+          <div class="dropdown-menu team-menu">
+            <a class="team-card" href="#/our-team"><img src="https://images.unsplash.com/photo-1780733066188-6586795a6da7?q=80&w=400&auto=format&fit=crop" alt="Renowa Group team" onerror="this.remove()"><span><b>Meet Our Team</b><small>Six dedicated consultants, one coordinated international network.</small></span></a>
+            <a class="dropdown-item" href="#/careers">Join the Team</a>
+          </div>
+        </li>
+        <li class="nav-item"><a class="nav-link" data-r="how-it-works" href="#/how-it-works">How It Works</a></li>
+        <li class="nav-item"><a class="nav-link" data-r="contact" href="#/contact">Contact</a></li>
+        <li class="nav-item ms-xl-2"><a class="btn-nav" href="#/contact">Private Consultation</a></li>
+      </ul>
+    </div>
+    </div>
+  </div>
+</nav>
 
-    function sectionHeading(eyebrow, title, description = "") {
-      return '<div class="section-head"><div><div class="eyebrow">'+esc(eyebrow)+'</div><h2>'+esc(title)+'</h2></div>'+(description ? '<p>'+esc(description)+'</p>' : '')+'</div>';
+<main id="main" tabindex="-1"></main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="container">
+    <div class="row g-5">
+      <div class="col-lg-4">
+        <a class="brand mb-3" href="#/"><b>RENOWA</b><small>GROUP</small></a>
+        <p>A premium international real estate agency combining local property expertise with personal representation across international markets.</p>
+        <p class="mb-0" style="color:var(--gold);font-family:var(--serif);font-size:1.15rem">International Property. Personally Represented.</p>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h5>Company</h5>
+        <a href="#/about">About Us</a><a href="#/our-team">Our Team</a><a href="#/projects">Completed Projects</a><a href="#/how-it-works">How It Works</a><a href="#/careers">Careers</a><a href="#/contact">Contact</a>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h5>Services</h5>
+        <a href="#/services/property-purchase">Property Purchase</a><a href="#/services/property-sales">Property Sales</a><a href="#/services/property-rentals">Property Rentals</a><a href="#/services/commercial-real-estate">Commercial</a>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h5>Markets</h5>
+        <div id="footMarkets"></div>
+      </div>
+      <div class="col-6 col-lg-2">
+        <h5>Contact</h5>
+        <div id="footContact"></div>
+      </div>
+    </div>
+    <div class="legal">
+      <a href="#/privacy-policy">Privacy Policy</a><a href="#/terms-and-conditions">Terms and Conditions</a><a href="#/cookie-policy">Cookie Policy</a><a href="#/disclaimer">Disclaimer</a>
+      <div class="mt-3">&copy; <span id="yr"></span> Renowa Group. All rights reserved. Renowa Group is operated by RENOVA ESTATES LTD, company number 15346017, United Kingdom. Registered office: Accrida Regus House, Admirals Park, Victory Way, Dartford, England, DA2 6QD. Renowa Group is a real estate brokerage and property services organisation and does not provide legal, tax, investment or mortgage advice.</div>
+    </div>
+  </div>
+</footer>
+
+<div id="cookie" role="dialog" aria-label="Cookie notice">
+  <p class="mb-3">This website uses only essential storage to remember this choice. No analytics or marketing cookies are loaded. See our <a href="#/cookie-policy">Cookie Policy</a>.</p>
+  <button class="btn btn-rw btn-gold btn-sm" id="cookieOk">Understood</button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+<script>
+/* =====================================================================
+   RENOWA GROUP — SINGLE FILE WEBSITE
+   Everything editable lives in the CONFIG / DATA blocks below.
+   ===================================================================== */
+
+/* ---------- 1. CONFIG (fill in when verified information is available) ---------- */
+const CONFIG = {
+  // Form delivery: paste an approved form-service endpoint (e.g. Formspree, Basin, Getform,
+  // or your CRM's public web-form URL). NEVER put secret API keys here.
+  formEndpoint: "",
+  // Verified contact details. Leave empty until supplied: empty values are not displayed.
+  email: "contact@renowagroup.com",
+  phone: "+44 7888 668792",
+  whatsapp: "",
+  headquarters: "Accrida Regus House, Admirals Park, Victory Way, Dartford, England, DA2 6QD",   // registered office
+  legalName: "RENOVA ESTATES LTD",
+  regNumber: "15346017",
+  directors: ["Jamshid Ahmadi Niri","Seyed Mohammad Ali Sina"],   // as listed on the Companies House register
+  social: { linkedin:"", instagram:"", facebook:"" }
+};
+
+/* ---------- 2. DATA ---------- */
+const U = (id,w=1000)=>`https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&q=70`;
+const IMG = {
+  hero:   U("photo-1512917774080-9991f1c4c750",1800),
+  villa:  U("photo-1613490493576-7fde63acd811"),
+  apt:    U("photo-1600585154340-be6161a56a0c"),
+  interior:U("photo-1600607687939-ce8a6c25118c"),
+  office: U("photo-1486406146926-c627a92ad1ab"),
+  city:   U("photo-1480714378408-67cf0d13bc1b",1600),
+  lux:    U("photo-1600596542815-ffad4c1539a9"),
+  meet:   U("photo-1560472354-b33ff0c44a43"),
+  team:   "https://images.unsplash.com/photo-1780733066188-6586795a6da7?q=80&w=1171&auto=format&fit=crop"
+};
+
+const COUNTRIES = [
+ {slug:"uae", name:"United Arab Emirates", cities:["Dubai","Abu Dhabi"], img:U("photo-1512453979798-5ea266f8880c"),
+  intro:"Two of the Gulf's best-known urban markets, from waterfront apartments to residential towers and prime commercial addresses. Our consultants help international clients understand the options available to them and approach the market with a clear brief."},
+ {slug:"spain", name:"Spain", cities:["Madrid","Valencia","Málaga"], img:U("photo-1539037116277-4db20889f2d4"),
+  intro:"From the capital to the Mediterranean coast, Spain attracts clients seeking a main residence, a second home or a business base. Your consultant works with you to define the right city, neighbourhood and property type."},
+ {slug:"japan", name:"Japan", cities:["Tokyo","Osaka","Fukuoka"], img:U("photo-1503899036084-c55cdd92da26"),
+  intro:"Japan's major cities each offer a distinct pace of life and property landscape. Renowa Group assists international clients who require clear communication, careful coordination and local guidance throughout the process."},
+ {slug:"usa", name:"United States", cities:["Miami","Dallas","Austin"], img:U("photo-1506966953602-c20cc11f75e3"),
+  intro:"Three dynamic metropolitan areas with very different characters. We help clients clarify their priorities and connect them with relevant local professionals for residential and commercial requirements."},
+ {slug:"china", name:"China", cities:["Shanghai","Shenzhen","Beijing"], img:U("photo-1474181487882-5abf3f0ba6c2"),
+  intro:"Shanghai, Shenzhen and Beijing combine international business activity with large, varied property markets. Our approach is to understand your requirements first, then coordinate local expertise and communication support."},
+ {slug:"greece", name:"Greece", cities:["Athens","Thessaloniki","Crete"], img:U("photo-1503152394-c571994fd383"),
+  intro:"From city apartments in Athens and Thessaloniki to island living in Crete, Greece draws clients with varied goals. We help you shape a clear brief and coordinate the next steps with local professionals."},
+ {slug:"thailand", name:"Thailand", cities:["Bangkok","Phuket","Chiang Mai"], img:U("photo-1528181304800-259b08848526"),
+  intro:"A metropolitan capital, a leading island destination and a northern cultural hub. Your consultant helps you consider lifestyle, location and property type in a market that international clients often approach for the first time."},
+ {slug:"uk", name:"United Kingdom", cities:["London","Manchester","Birmingham"], img:U("photo-1513635269975-59663e0ac1ad"),
+  intro:"London and two of its largest regional cities offer residential and commercial opportunities for domestic and international clients. We provide personal guidance and coordinate the relevant local professionals."},
+ {slug:"portugal", name:"Portugal", cities:["Lisbon","Porto","Algarve"], img:U("photo-1555881400-74d7acaacd8b"),
+  intro:"Lisbon, Porto and the Algarve each suit a different way of living and investing in property. Your consultant helps you compare locations according to your own priorities."},
+ {slug:"poland", name:"Poland", cities:["Warsaw","Kraków","Wrocław"], img:U("photo-1519197924294-4ba991a11128"),
+  intro:"Warsaw, Kraków and Wrocław combine business activity with established residential districts. Renowa Group assists clients with residential and commercial requirements through personal consultation and local coordination."}
+];
+
+/* Six agent positions. Replace with REAL verified details and approved photos only.
+   Add or remove objects freely — the page adapts to any number of profiles. */
+const TEAM = [1,2,3,4,5,6].map(n=>({
+  name:"", role:"", market:"", cities:"", languages:"", licence:"", bio:"", expertise:[], photo:""
+}));
+/* Example of a completed profile:
+{ name:"Full Name", role:"Senior Property Consultant", market:"Spain", cities:"Madrid, Valencia",
+  languages:"English, Spanish", licence:"Verified licence / registration number", bio:"Short biography...",
+  expertise:["Residential","Luxury"], photo:"https://.../photo.jpg" } */
+
+/* Completed projects: add ONLY real, approved projects. Empty = "being prepared" message shown. */
+const PROJECTS = [];
+/* Example:
+{ title:"Project name", country:"Spain", city:"Málaga", category:"Residential", year:"2024",
+  intro:"Short description", involvement:"Renowa Group's actual role", image:"https://.../img.jpg" } */
+
+const SERVICES = {
+ "property-purchase":{
+  title:"Property Purchase", img:IMG.villa, h:"Find the Right Property With Professional Assistance.",
+  intro:"Renowa Group identifies opportunities based on your individual requirements. You are not asked to search through public listings: your dedicated consultant searches through our property network and local relationships and presents suitable options to you privately.",
+  steps:["Initial consultation","Requirements and budget","Location selection","Property sourcing","Property shortlisting","Online presentations","Private viewings","Offer coordination","Negotiation support","Documentation coordination","Transaction follow-up"],
+  cta:"Discuss Your Property Requirements", form:"buy", card:"Professional assistance in finding and purchasing residential and commercial properties internationally.", short:"Buy a Property"},
+ "property-sales":{
+  title:"Property Sales", img:IMG.lux, h:"Professional Representation for Your Property Sale.",
+  intro:"Personalised representation for owners who wish to sell. Your consultant gathers the details of your property, helps you understand the market context and coordinates the process through to the next transaction steps.",
+  steps:["Initial property consultation","Property information collection","Market assessment","Sales strategy","Property presentation","Marketing coordination","Potential buyer identification","Viewing organisation","Negotiation assistance","Transaction coordination"],
+  cta:"Discuss Selling Your Property", form:"sell", card:"Personalised property representation for owners looking to sell their real estate.", short:"Sell a Property"},
+ "property-rentals":{
+  title:"Property Rentals", img:IMG.apt, h:"Tailored Rental Assistance for Tenants and Landlords.",
+  intro:"Whether you are looking for accommodation abroad or wish to rent out your own property, your consultant guides the process personally.",
+  groups:[{t:"For Tenants",l:["Rental requirements","Location selection","Property sourcing","Shortlisting","Viewings","Landlord communication","Rental negotiation coordination","Agreement coordination"]},
+          {t:"For Landlords",l:["Property information","Rental assessment","Rental presentation","Tenant enquiries","Viewing organisation","Rental negotiations","Agreement coordination"]}],
+  cta:"Request Rental Assistance", form:"tenant", card:"Tailored rental assistance for individuals and families searching for accommodation abroad.", short:"Rent a Property"},
+ "commercial-real-estate":{
+  title:"Commercial Real Estate", img:IMG.office, h:"Commercial Property Services Across International Markets.",
+  intro:"Renowa Group assists with buying, selling, leasing and sourcing commercial property, drawing on local professionals and an international network.",
+  steps:["Offices","Retail premises","Business properties","Hospitality assets","Industrial facilities","Warehouses","Commercial buildings","Selected development opportunities"],
+  cta:"Discuss a Commercial Property Requirement", form:"commercial", card:"Professional assistance with commercial property purchases, sales, and leasing.", short:"Commercial Real Estate"}
+};
+
+const ICONS = {
+ globe:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2c3 3 4.5 6.5 4.5 10S15 19 12 22c-3-3-4.5-6.5-4.5-10S9 5 12 2z"/></svg>',
+ user:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg>',
+ shield:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z"/><path d="M9 12l2 2 4-4"/></svg>',
+ target:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>',
+ chat:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M21 12a8 8 0 01-11.5 7.2L3 21l1.8-5.5A8 8 0 1121 12z"/></svg>',
+ flow:'<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><path d="M10 6.5h4a3 3 0 013 3V14"/></svg>'
+};
+
+/* ---------- 3. HELPERS ---------- */
+const $ = s=>document.querySelector(s);
+const esc = s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const photo = (src,alt,cls="r43")=>`<div class="ph ${cls}"><img src="${src}" alt="${esc(alt)}" loading="lazy" onerror="this.remove()"></div>`;
+const bgimg = (src)=>`<div class="bgimg" aria-hidden="true"><img src="${src}" alt="" onerror="this.remove()"></div>`;
+const ctaBtn = (label="Request a Private Consultation",href="#/contact",cls="btn-gold")=>`<a class="btn btn-rw ${cls}" href="${href}">${label}</a>`;
+const pageHero = (eyebrow,title,text,img=IMG.city)=>`<header class="page-hero">${bgimg(img)}<div class="container"><span class="eyebrow">${eyebrow}</span><h1>${title}</h1><p class="mt-3">${text}</p></div></header>`;
+const finalCta = (h="Your Next Property Journey Starts With a Conversation.",t="Tell us about your property requirements and let our team connect you with the relevant local expertise.")=>
+ `<section class="section cta-band"><div class="container reveal"><span class="eyebrow">Renowa Group</span><h2>${h}</h2><p class="lead-s mx-auto" style="color:#c3c9d3">${t}</p>${ctaBtn()}</div></section>`;
+const secHead = (eyebrow,title,text="",center=false)=>`<div class="reveal ${center?'text-center':''}" style="margin-bottom:3rem"><span class="eyebrow">${eyebrow}</span><h2>${title}</h2>${text?`<p class="lead-s ${center?'mx-auto':''} mt-3">${text}</p>`:''}</div>`;
+
+function countryCard(c){return `<div class="col-md-6 col-lg-4 reveal"><a class="country-card" href="#/international-markets/${c.slug}">${photo(c.img,c.name+" cityscape or architecture")}<h4>${c.name}</h4><div class="cities">${c.cities.join(" · ")}</div></a></div>`}
+
+/* ---------- 4. FORMS ---------- */
+const OPT = {
+ contactLang:["English","German","French","Spanish","Arabic","Polish","Japanese","Simplified Chinese","Other"],
+ country:COUNTRIES.map(c=>c.name).concat(["Other"]),
+ resType:["Apartment","Villa / House","Penthouse","Townhouse","Land","Other"],
+ comType:["Office","Retail premises","Business property","Hospitality asset","Industrial facility","Warehouse","Commercial building","Development opportunity","Other"],
+ time:["As soon as possible","Within 3 months","3 – 6 months","6 – 12 months","More than 12 months","Just exploring"],
+ purpose:["Main residence","Second home","Investment","Relocation","Other"]
+};
+const F = (n,l,t="text",req=false,o=null,full=false)=>({n,l,t,req,o,full});
+const FORMS = {
+ buy:{label:"I want to buy a property", fields:[
+  F("name","Full name","text",1),F("email","Email address","email",1),F("phone","Telephone number","tel",1),F("residence","Country of residence","text",1),
+  F("lang","Preferred contact language","select",1,OPT.contactLang),F("country","Preferred country","select",1,OPT.country),F("city","Preferred city","text"),
+  F("ptype","Property type","select",0,OPT.resType),F("budget","Budget range (with currency)","text",1),F("beds","Bedrooms / other requirements","text"),
+  F("purpose","Purpose of purchase","select",0,OPT.purpose),F("time","Intended purchasing timeframe","select",0,OPT.time),F("comments","Additional comments","textarea",0,null,true)]},
+ sell:{label:"I want to sell a property", fields:[
+  F("name","Full name","text",1),F("email","Email address","email",1),F("phone","Telephone number","tel",1),F("country","Country of property","select",1,OPT.country),
+  F("city","City","text",1),F("category","Property category","select",1,["Residential","Commercial"]),F("ptype","Property type","text"),
+  F("value","Approximate property value (with currency)","text"),F("time","Preferred selling timeframe","select",0,OPT.time),F("comments","Additional comments","textarea",0,null,true),
+  F("authority","I confirm that I own this property or am authorised to represent it.","checkbox",1,null,true)]},
+ tenant:{label:"I want to rent a property", fields:[
+  F("name","Full name","text",1),F("email","Email address","email",1),F("phone","Telephone number","tel",1),F("country","Preferred country","select",1,OPT.country),
+  F("city","Preferred city","text"),F("ptype","Property type","select",0,OPT.resType),F("budget","Monthly rental budget (with currency)","text",1),F("beds","Number of bedrooms","text"),
+  F("duration","Expected rental duration","text"),F("movein","Desired move-in date","date"),F("comments","Additional information","textarea",0,null,true)]},
+ landlord:{label:"I want to rent out my property", fields:[
+  F("name","Full name","text",1),F("email","Email address","email",1),F("phone","Telephone number","tel",1),F("country","Property country","select",1,OPT.country),
+  F("city","Property city","text",1),F("ptype","Property type","text"),F("price","Expected rental price (with currency)","text"),F("avail","Availability from","date"),
+  F("comments","Additional information","textarea",0,null,true),F("authority","I confirm that I own this property or am authorised to rent it out.","checkbox",1,null,true)]},
+ commercial:{label:"I am interested in commercial real estate", fields:[
+  F("name","Full name","text",1),F("company","Company name (if applicable)","text"),F("email","Email address","email",1),F("phone","Telephone number","tel",1),
+  F("country","Country","select",1,OPT.country),F("city","City","text"),F("ctype","Commercial property type","select",1,OPT.comType),
+  F("trans","Transaction type","select",1,["Buy","Sell","Lease (as tenant)","Lease out (as owner)"]),F("budget","Budget or asking price (with currency)","text"),
+  F("time","Intended timeframe","select",0,OPT.time),F("req","Business requirements","textarea",0,null,true),F("comments","Additional details","textarea",0,null,true)]},
+ general:{label:"I have a general enquiry", fields:[
+  F("name","Full name","text",1),F("email","Email address","email",1),F("phone","Telephone number","tel"),F("lang","Preferred contact language","select",0,OPT.contactLang),
+  F("country","Country of interest","select",0,OPT.country),F("comments","Your message","textarea",1,null,true)]},
+ free:{label:"Free consultation", fields:[
+  F("name","Full name","text",1,null,true),F("email","Email address","email",1,null,true),F("phone","Telephone (optional)","tel",0,null,true),
+  F("lang","Language you would like to speak","text",1,null,true),F("comments","Preferred day / time or topic (optional)","textarea",0,null,true)]},
+ career:{label:"Careers", fields:[
+  F("name","Full name","text",1),F("email","Email address","email",1),F("phone","Telephone number","tel"),F("country","Country of specialisation","select",1,OPT.country),
+  F("cities","Cities","text"),F("languages","Languages spoken","text",1),F("experience","Professional experience","textarea",1,null,true),
+  F("quals","Relevant qualifications / licences","textarea",0,null,true)]}
+};
+
+function fieldHtml(f,p){
+  const id=`${p}_${f.n}`, req=f.req?'required':'', star=f.req?' *':'';
+  if(f.t==="checkbox") return `<div class="col-12"><div class="form-check"><input class="form-check-input" type="checkbox" id="${id}" name="${f.n}" value="Yes" ${req}><label class="form-check-label" for="${id}">${esc(f.l)}${star}</label><div class="invalid-feedback">This confirmation is required.</div></div></div>`;
+  let ctl;
+  if(f.t==="select") ctl=`<select class="form-select" id="${id}" name="${f.n}" ${req}><option value="">Select…</option>${f.o.map(o=>`<option>${esc(o)}</option>`).join("")}</select>`;
+  else if(f.t==="textarea") ctl=`<textarea class="form-control" id="${id}" name="${f.n}" rows="3" ${req}></textarea>`;
+  else ctl=`<input class="form-control" type="${f.t}" id="${id}" name="${f.n}" ${req} ${f.t==="tel"?'inputmode="tel" pattern="[+0-9 ()\\-]{6,20}"':''} autocomplete="off">`;
+  const msg = f.t==="email"?"Please enter a valid email address.":f.t==="tel"?"Please enter a valid telephone number (digits, +, spaces).":"This field is required.";
+  return `<div class="${f.full?'col-12':'col-md-6'}"><label class="form-label" for="${id}">${esc(f.l)}${star}</label>${ctl}<div class="invalid-feedback">${msg}</div></div>`;
+}
+
+function formHtml(type,prefix="f"){
+  const d=FORMS[type];
+  return `<form class="row g-3" id="${prefix}Form" data-type="${type}" novalidate>
+   ${d.fields.map(f=>fieldHtml(f,prefix)).join("")}
+   <div class="hp" aria-hidden="true"><label>Leave empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+   <div class="col-12"><div class="form-check"><input class="form-check-input" type="checkbox" id="${prefix}_consent" name="consent" value="Yes" required>
+     <label class="form-check-label small" for="${prefix}_consent">I consent to Renowa Group processing the information I submit in order to respond to my enquiry, as described in the <a href="#/privacy-policy" target="_blank">Privacy Policy</a>. *</label>
+     <div class="invalid-feedback">Your consent is required to submit this enquiry.</div></div></div>
+   <div class="col-12"><p class="small text-secondary mb-2">Please do not include passwords, banking details, payment-card numbers or identity documents.</p>
+   <button class="btn btn-rw btn-gold" type="submit">${type==="career"?"Submit Application":type==="free"?"Request Free Consultation":"Send Enquiry"}</button></div>
+   <div class="col-12" id="${prefix}Status" role="status" aria-live="polite"></div></form>`;
+}
+
+function bindForm(prefix="f"){
+  const form=$("#"+prefix+"Form"); if(!form) return;
+  form.addEventListener("submit",async e=>{
+    e.preventDefault();
+    const st=$("#"+prefix+"Status"), btn=form.querySelector("button[type=submit]");
+    if(btn.disabled) return;                       // prevents duplicate submissions
+    form.classList.add("was-validated");
+    if(!form.checkValidity()){ const bad=form.querySelector(":invalid"); bad&&bad.focus(); return; }
+    if(form._gotcha && form._gotcha.value){ return; }   // honeypot (bots)
+    if(!CONFIG.formEndpoint){
+      st.innerHTML=`<div class="notice"><strong>This form is not connected yet.</strong> Your details have not been sent or stored. The site administrator must set <code>CONFIG.formEndpoint</code> to an approved form service or CRM web-form URL before enquiries can be received.</div>`;
+      return;
     }
-    function pageHero(eyebrow, title, description) {
-      return '<section class="page-hero"><div class="content-wrap"><div class="eyebrow">'+esc(eyebrow)+'</div><h1>'+esc(title)+'</h1><p>'+esc(description)+'</p><div class="breadcrumb">RENOWA GROUP　/　'+esc(eyebrow)+'</div></div></section>';
+    const data=Object.fromEntries(new FormData(form).entries());
+    data._enquiryType=form.dataset.type; data._page=location.hash||"#/"; data._sentAt=new Date().toISOString();
+    btn.disabled=true; const old=btn.textContent; btn.textContent="Sending…";
+    try{
+      const r=await fetch(CONFIG.formEndpoint,{method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(data)});
+      if(!r.ok) throw new Error("HTTP "+r.status);
+      form.reset(); form.classList.remove("was-validated");
+      st.innerHTML=`<div class="notice"><strong>Thank you.</strong> Your enquiry has been received. A member of the Renowa Group team will contact you shortly.</div>`;
+      btn.textContent="Sent";
+    }catch(err){
+      st.innerHTML=`<div class="notice" style="border-color:#b3261e"><strong>We could not send your enquiry.</strong> Please try again in a moment.</div>`;
+      btn.disabled=false; btn.textContent=old;
     }
-    function marketGrid() {
-      return '<div class="market-grid">'+markets.map((market, index) => '<a class="market-card" href="'+routeHref("/international-markets/"+market.slug)+'"><small>'+String(index + 1).padStart(2, "0")+' / Core market</small><strong>'+esc(market.name)+'</strong><span>'+esc(market.cities.join(" · "))+'</span></a>').join("")+'</div>';
-    }
-    function serviceGrid() {
-      return '<div class="service-grid">'+services.map((service, index) => '<a class="service-card" href="'+routeHref("/services/"+service.slug)+'"><span class="item-number">0'+(index + 1)+'</span><span><h3>'+esc(service.title)+'</h3><p>'+esc(service.summary)+'</p></span><span class="card-arrow" aria-hidden="true">↗</span></a>').join("")+'</div>';
-    }
-    function consultationBand() {
-      return '<section class="cta-band"><div class="content-wrap cta-inner"><h2>Have a brief in mind? Let’s discuss the right next step.</h2><a class="primary-button dark" href="'+routeHref("/contact")+'">Start a conversation　→</a></div></section>';
-    }
-    function hero() {
-      return '<section class="hero"><div class="hero-image" role="img" aria-label="Contemporary international residential architecture"></div><div class="hero-inner"><div class="eyebrow">International property representation</div><h1>International Property.<br>Personally Represented.</h1><p class="hero-copy">Renowa Group brings personal sourcing and dedicated professional representation to property decisions, wherever your next chapter takes you.</p><a class="primary-button" href="'+routeHref("/contact")+'">Begin a conversation　→</a><div class="hero-meta">Independent perspective <span></span> International scope</div></div></section>';
-    }
-    function homePage() {
-      return hero()+
-        '<section class="section"><div class="content-wrap intro-grid"><div><div class="eyebrow">The Renowa approach</div><h2 class="editorial-title">Good representation begins with listening.</h2></div><div><p class="intro-copy">We are an international real estate brokerage for people who value a considered relationship as much as the property decision itself.</p><p class="body-copy">No public listings catalogue. No noise. Just a clear brief, a dedicated professional and the right local perspective brought together around your goals.</p><a class="text-link" href="'+routeHref("/about-us")+'">More about Renowa　'+arrow+'</a></div></div></section>'+
-        '<section class="section section-warm"><div class="content-wrap">'+sectionHeading("How we can help", "Representation shaped around your decision.", "Practical, personal support at the moments that matter in a property journey.")+serviceGrid()+'</div></section>'+
-        '<section class="section section-dark"><div class="content-wrap">'+sectionHeading("Core market coverage", "A world of local perspectives.", "Ten core markets, with city coverage coordinated through professional networks—not a claim of a physical branch in every location.")+marketGrid()+'<p class="market-note">Beyond our core markets, wider network availability may be explored case by case. Geographic coverage is subject to the right local expertise being available for your brief.</p><a class="text-link mt-4" href="'+routeHref("/international-markets")+'">Explore our markets　'+arrow+'</a></div></section>'+
-        '<section class="visual-split"><div class="visual-panel" role="img" aria-label="Contemporary property architecture"></div><div class="visual-copy"><div class="eyebrow">Your dedicated representative</div><h2>One trusted point of contact. A wider circle of expertise.</h2><p>From understanding your brief to coordinating local specialists, your representative brings continuity, clarity and care to a complex process.</p><a class="text-link" href="'+routeHref("/our-team")+'">Meet the approach　'+arrow+'</a></div></section>'+
-        '<section class="section section-warm"><div class="content-wrap intro-grid"><div><div class="eyebrow">International communication</div><h2 class="editorial-title">A clear conversation, across languages.</h2></div><div class="body-copy"><p>Professional live interpretation can be arranged during consultations to support clear and effective communication. Availability is confirmed for each meeting.</p><p>Telephone, video and in-person conversations can be arranged where available, with property viewings coordinated around your requirements.</p></div></div></section>'+
-        '<section class="section"><div class="content-wrap">'+sectionHeading("Selected work", "A portfolio built on trust, not volume.", "We will share completed projects here when the relevant information has been approved for publication.")+emptyProjects()+'</div></section>'+
-        '<section class="section section-dark"><div class="content-wrap">'+sectionHeading("The people behind the process", "Professional representation, personally delivered.", "Six coordinated profile positions are planned. We will publish verified identities and credentials only when supplied and approved.")+teamCards("Profile pending verification")+'</div></section>'+
-        '<section class="section section-warm"><div class="content-wrap">'+sectionHeading("Why Renowa", "Clarity when the decision crosses borders.")+'<div class="intro-grid"><div class="intro-copy">A client’s interests come first. Every recommendation begins with context, not inventory.</div><div class="body-copy"><p>We combine personal sourcing with professional representation, so the conversation stays focused on what matters to you. Your brief informs each introduction, and our role is to make the moving parts easier to understand.</p><p>Our work is discreet by design. We share information thoughtfully, explain the process plainly and involve local expertise where it adds value.</p></div></div></div></section>'+
-        '<section class="section section-dark"><div class="content-wrap">'+sectionHeading("Five considered steps", "A clear route from first conversation to next steps.")+homeSteps()+'</div></section>'+
-        '<section class="cta-band"><div class="content-wrap cta-inner"><h2>Tell us what you are considering. We will help you find the right place to begin.</h2><a class="primary-button dark" href="'+routeHref("/contact")+'">Arrange a consultation　→</a></div></section>';
-    }
-    function emptyProjects() {
-      return '<div class="empty-project"><div class="seal">R</div><h2>Thoughtfully private. For now.</h2><p>No completed project details are available for public display yet. We will update this space when approved portfolio material is ready.</p></div>';
-    }
-    function teamCards(label) {
-      return '<div class="team-grid">'+Array.from({ length: 6 }, (_, index) => '<article class="team-card"><div class="portrait-placeholder">'+esc(label)+'</div><div><h3>Profile position 0'+(index + 1)+'</h3><p>Name, credentials, languages and biography pending verified approval.</p></div></article>').join("")+'</div>';
-    }
-    function homeSteps() {
-      const steps = [["01","Tell us what you need"],["02","Meet your personal consultant"],["03","Discover selected opportunities"],["04","Arrange viewings"],["05","Receive support through completion"]];
-      return '<div class="steps">'+steps.map(([number, title]) => '<article class="step"><b>'+number+'</b><h3>'+esc(title)+'</h3></article>').join("")+'</div>';
-    }
-    function servicesPage() {
-      return pageHero("Our services", "Representation for every property decision.", "A dedicated professional can help source, assess and coordinate the right local expertise around your priorities.")+
-        '<section class="section"><div class="content-wrap">'+sectionHeading("How we represent you", "Support shaped to the brief.", "Choose the conversation that best reflects what you are considering. Each engagement begins by agreeing the right scope and next steps.")+serviceGrid()+'</div></section>'+
-        '<section class="section section-warm"><div class="content-wrap intro-grid"><h2 class="editorial-title">Personal sourcing, not public inventory.</h2><div class="body-copy"><p>Renowa Group is not a property marketplace. We do not publish listings, filters, map searches, live availability or public pricing. We work directly with clients and coordinate opportunities around an agreed brief.</p><p>Services and local expertise are confirmed in conversation, with transparent expectations from the start.</p></div></div></section>'+consultationBand();
-    }
-    function servicePage(service) {
-      return pageHero("Our services", service.title+", represented personally.", service.description)+
-        '<section class="section"><div class="content-wrap detail-grid"><div class="detail-copy"><div class="eyebrow">A considered service</div><h2>Support that starts with your priorities.</h2><p>'+esc(service.description)+' We do not publish property listings or offer public pricing. The right scope of representation is discussed with you before any engagement.</p><ul class="detail-points">'+service.details.map((detail) => '<li>'+esc(detail)+'</li>').join("")+'</ul></div><aside class="detail-aside"><h3>One relationship, clear next steps.</h3><p>Your representative stays close to the brief and coordinates the people and information needed to move forward—always with clarity on the work being undertaken.</p><a class="text-link" href="'+routeHref("/how-it-works")+'">How the process works　'+arrow+'</a></aside></div></section>'+
-        '<section class="section section-dark"><div class="content-wrap"><div class="contact-layout"><div>'+sectionHeading("Your next step", "Begin with a private conversation.", "Share what you have in mind and we will come back to you to understand the brief.")+'</div>'+formMarkup(service.type)+'</div></div></section>'+
-        '<section class="section section-warm"><div class="content-wrap">'+sectionHeading("Related support", "Other ways we can represent you.")+serviceGrid()+'</div></section>';
-    }
-    function marketsPage() {
-      return pageHero("International markets", "Core coverage. Wider network, by conversation.", "Renowa Group coordinates sourcing and representation across ten core markets. For other locations, wider network availability may be explored case by case—never assumed.")+
-        '<section class="section"><div class="content-wrap">'+sectionHeading("Ten core markets", "City coverage, with local expertise.", "The locations below describe geographic coverage, not Renowa Group office addresses or physical branches.")+marketGrid()+'<p class="body-copy mt-4">Outside the core markets, we can discuss whether the wider professional network is suitable for your requirements. Availability depends on the brief, the transaction and appropriate local professional support.</p></div></section>'+
-        '<section class="section section-dark"><div class="content-wrap">'+sectionHeading("Work across borders", "One brief, thoughtfully coordinated.", "Your dedicated representative keeps the process connected while local professionals contribute where their expertise is needed.")+'<a class="primary-button" href="'+routeHref("/contact")+'">Talk through your plans　→</a></div></section>';
-    }
-    function marketPage(market) {
-      return pageHero("Core market", "A considered perspective on "+market.name+".", market.intro)+
-        '<section class="section"><div class="content-wrap detail-grid"><div class="detail-copy"><div class="eyebrow">City coverage</div><h2>Local context for a decision that matters.</h2><p>Our current city coverage for '+esc(market.name)+' includes the locations below. This indicates areas where we may coordinate sourcing and professional representation; it does not mean Renowa Group has a physical office or branch in each city.</p><div class="country-cities">'+market.cities.map((city) => '<div class="city">'+esc(city)+'</div>').join("")+'</div><p>Specific availability depends on your requirements and the appropriate local expertise for your transaction. We will be transparent about scope and next steps from the outset.</p></div><aside class="detail-aside"><h3>Core market coverage</h3><p>International perspective, grounded in local professional networks. A dedicated representative remains your point of contact throughout.</p><div class="market-status">Core market · '+esc(market.name)+'</div><ul class="detail-points"><li>Personal sourcing around your brief</li><li>Local expertise coordinated where relevant</li><li>No public listings catalogue or live inventory</li></ul><a class="text-link" href="'+routeHref("/contact")+'">Discuss your plans　'+arrow+'</a></aside></div></section>'+
-        '<section class="section section-warm"><div class="content-wrap">'+sectionHeading("Across our network", "Explore other core markets.")+marketGrid()+'</div></section>'+consultationBand();
-    }
-    function aboutPage() {
-      return pageHero("About Renowa Group", "International real estate, made more personal.", "Renowa Group is an international real estate brokerage using personal sourcing and dedicated professional representation to help clients make considered property decisions.")+
-        '<section class="section"><div class="content-wrap intro-grid"><div><div class="eyebrow">Our purpose</div><h2 class="editorial-title">A better relationship with the process.</h2></div><div class="body-copy"><p>Cross-border decisions can feel opaque. Our role is to bring clarity to the brief, keep communication connected and coordinate the right local perspective around your plans.</p><p>We believe representation should be personal, discreet and grounded in the interests of the client. That means asking good questions before suggesting a route forward—and being clear about what we can and cannot do.</p></div></div></section>'+
-        '<section class="section section-dark"><div class="content-wrap">'+sectionHeading("Our principles", "A few things we will always protect.")+'<div class="service-grid">'+[["Discretion","Information is shared thoughtfully and only where it supports your agreed brief."],["Clarity","We explain scope, responsibilities and next steps in plain language."],["Representation","Your priorities shape the work, with a dedicated professional at the centre."],["Local perspective","We coordinate relevant expertise and are candid about market availability."]].map(([title, text], index) => '<article class="service-card"><span class="item-number">0'+(index + 1)+'</span><span><h3>'+esc(title)+'</h3><p>'+esc(text)+'</p></span></article>').join("")+'</div></div></section>'+
-        '<section class="section section-warm"><div class="content-wrap">'+sectionHeading("Where we work", "Ten core markets, and a wider network.", "Core geographic coverage is supported by a professional network. Specific availability is confirmed case by case.")+marketGrid()+'</div></section>'+consultationBand();
-    }
-    function projectsPage() {
-      return pageHero("Selected projects", "A portfolio, when it is ready to be shared.", "We respect the privacy of our clients and the accuracy of every detail. Completed projects will appear here only after the relevant information has been approved.")+
-        '<section class="section"><div class="content-wrap"><div class="empty-project"><div class="seal">R</div><div class="eyebrow justify-content-center">Portfolio in preparation</div><h2>No public project stories yet.</h2><p>There are no completed projects approved for public display at this time. Rather than publish illustrative or unverified examples, we are keeping this space intentionally open.</p></div></div></section>'+consultationBand();
-    }
-    function teamPage() {
-      return pageHero("Our team", "A dedicated representative. A coordinated team.", "The human relationship is central to our work. We are preparing verified profile information and will publish it only when identities and credentials have been supplied and approved.")+
-        '<section class="section"><div class="content-wrap">'+sectionHeading("Six profile positions", "Personal representation is being built around you.", "These positions mark where verified team profiles will appear. No names, photographs, biographies, language claims or professional credentials are published until approved.")+teamCards("Identity pending verification")+'</div></section>'+
-        '<section class="section section-warm"><div class="content-wrap intro-grid"><h2 class="editorial-title">Continuity matters as much as expertise.</h2><p class="body-copy">Your representative keeps sight of your priorities, coordinates relevant local professionals and makes sure you understand what comes next. We will introduce the right person for your requirements in a private conversation.</p></div></section>'+consultationBand();
-    }
-    function howPage() {
-      return pageHero("How it works", "Make a complex decision feel clear.", "Our process is deliberately personal. You will know what we are doing, why it matters and what comes next.")+
-        '<section class="section section-dark"><div class="content-wrap">'+sectionHeading("Nine steps", "An accountable process, shaped around your brief.")+'<div class="steps">'+processSteps.map(([number, title, copy]) => '<article class="step"><b>'+number+'</b><h3>'+esc(title)+'</h3><p>'+esc(copy)+'</p></article>').join("")+'</div></div></section>'+
-        '<section class="section"><div class="content-wrap intro-grid"><div><div class="eyebrow">Before we begin</div><h2 class="editorial-title">The right relationship starts with the right questions.</h2></div><div class="body-copy"><p>We learn about your priorities, timeline, location preferences and the decision you are trying to make. Then we confirm whether our service and local network are an appropriate fit.</p><p>Scope, responsibilities and any applicable commercial terms are discussed directly before work begins. We do not publish a public fee schedule or promise property availability.</p></div></div></section>'+consultationBand();
-    }
-    function contactPage() {
-      return pageHero("Contact Renowa Group", "Start with a conversation.", "Tell us where you are in your property journey. We will treat your message with care and respond with a clear next step.")+
-        '<section class="section section-dark"><div class="content-wrap contact-layout"><aside class="contact-aside"><div class="eyebrow">Private enquiry</div><h2>How can we help you move forward?</h2><p>Whether you are buying, selling, renting or exploring a commercial requirement, begin with what matters most to you.</p><p class="contact-note">Your enquiry is not a property account or request to browse public inventory. It is a direct conversation with Renowa Group.</p></aside>'+formMarkup("general")+'</div></section>';
-    }
-    function legalPage(path) {
-      const page = pages[path];
-      return pageHero(page.eyebrow, page.title, page.description)+
-        '<section class="section"><div class="content-wrap legal-copy"><p class="legal-warning"><strong>Draft structure — legal review required before publication.</strong></p>'+
-        legalCopy[path].map((paragraph) => '<p>'+esc(paragraph)+'</p>').join("")+
-        '<p>For questions relating to this notice, please use the <a class="text-link" href="'+routeHref("/contact")+'">contact form　'+arrow+'</a>. Final legal text should be reviewed for the applicable operating entity and jurisdictions before publication.</p></div></section>';
-    }
-    function formMarkup(defaultType) {
-      const countryOptions = markets.map((market) => '<option value="'+esc(market.name)+'">'+esc(market.name)+'</option>').join("");
-      return '<form class="form-card" data-enquiry-form data-default-type="'+esc(defaultType)+'"><h2>How can Renowa Group assist you?</h2><p class="form-intro">A private conversation begins here. Fields marked required are needed to respond.</p><div class="form-grid">'+
-        '<div class="field full"><label for="enquiryType">I would like to</label><select id="enquiryType" name="enquiryType"><option value="general">Discuss a property matter</option><option value="buy">Buy a property</option><option value="sell">Sell a property</option><option value="rent">Rent a property</option><option value="rent_out">Rent out a property</option><option value="commercial">Discuss commercial real estate</option></select></div>'+
-        '<div class="field full"><label for="purpose">A little about your enquiry</label><input id="purpose" name="purpose" maxlength="300"></div>'+
-        '<div class="field"><label for="fullName">Full name *</label><input id="fullName" name="fullName" autocomplete="name" minlength="2" maxlength="120" required></div>'+
-        '<div class="field"><label for="email">Email address *</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" required></div>'+
-        '<div class="field"><label for="phone">Phone number *</label><input id="phone" name="phone" type="tel" autocomplete="tel" minlength="6" maxlength="40" pattern="[+()0-9 .-]{6,40}" required></div>'+
-        '<div class="field"><label for="residenceCountry">Country of residence</label><input id="residenceCountry" name="residenceCountry" maxlength="100"></div>'+
-        '<div class="field"><label for="preferredCountry" data-country-label>Country of interest</label><select id="preferredCountry" name="preferredCountry"><option value="">Select if known</option>'+countryOptions+'</select></div>'+
-        '<div class="field"><label for="preferredCity" data-city-label>Preferred city</label><input id="preferredCity" name="preferredCity" maxlength="100"></div>'+
-        '<div class="field"><label for="propertyType" data-property-label>Property type</label><input id="propertyType" name="propertyType" maxlength="100"></div>'+
-        '<div class="field" data-types="general buy rent commercial"><label for="budget" data-budget-label>Indicative budget</label><input id="budget" name="budget" maxlength="100"></div>'+
-        '<div class="field" data-types="sell rent_out" hidden><label for="propertyCategory">Property category</label><input id="propertyCategory" name="propertyCategory" maxlength="100"></div>'+
-        '<div class="field" data-types="sell" hidden><label for="expectedValue">Approximate property value</label><input id="expectedValue" name="expectedValue" maxlength="100"></div>'+
-        '<div class="field" data-types="rent_out" hidden><label for="rentalPrice">Expected rental price</label><input id="rentalPrice" name="expectedValue" maxlength="100"></div>'+
-        '<div class="field" data-types="buy rent"><label for="bedrooms">Bedrooms</label><select id="bedrooms" name="bedrooms"><option value="">No preference</option><option>Studio</option><option>1</option><option>2</option><option>3</option><option>4+</option></select></div>'+
-        '<div class="field" data-types="rent" hidden><label for="rentalDuration">Expected rental duration</label><input id="rentalDuration" name="rentalDuration" maxlength="100" placeholder="For example, 12 months"></div>'+
-        '<div class="field" data-types="rent" hidden><label for="moveInDate">Desired move-in date</label><input id="moveInDate" name="moveInDate" type="date"></div>'+
-        '<div class="field" data-types="rent_out" hidden><label for="availability">Availability</label><input id="availability" name="availability" maxlength="100" placeholder="When the property is available"></div>'+
-        '<div class="field"><label for="timeframe">Timeframe</label><select id="timeframe" name="timeframe"><option value="">Select if known</option><option>As soon as possible</option><option>Within 3 months</option><option>3–6 months</option><option>6–12 months</option><option>Exploring options</option></select></div>'+
-        '<div class="field" data-types="commercial" hidden><label for="companyName">Company name</label><input id="companyName" name="companyName" maxlength="160"></div>'+
-        '<div class="field" data-types="commercial" hidden><label for="transactionType">Transaction type</label><input id="transactionType" name="transactionType" maxlength="100" placeholder="Lease, purchase, sale…"></div>'+
-        '<div class="field"><label for="preferredLanguage">Preferred language</label><input id="preferredLanguage" name="preferredLanguage" maxlength="80"></div>'+
-        '<div class="field full" data-types="sell rent_out" hidden><label class="consent"><input type="checkbox" name="ownershipConfirmed"> I confirm I am the owner or authorised to enquire on the owner’s behalf. *</label></div>'+
-        '<div class="field full"><label for="comments">Anything else we should know?</label><textarea id="comments" name="comments" maxlength="4000" placeholder="Share only what is useful for an initial conversation."></textarea></div></div>'+
-        '<label class="consent"><input type="checkbox" name="privacyConsent" required> <span>I agree that Renowa Group may use these details to respond to my enquiry. Please see the <a href="'+routeHref("/privacy-policy")+'">privacy policy</a>. *</span></label>'+
-        '<div class="form-status" aria-live="polite"></div><button class="primary-button form-submit" type="submit">Send a private enquiry　→</button>'+
-        '<p class="form-intro mt-3 mb-0">We do not display property listings, public pricing or live availability on this website.</p></form>';
-    }
-    function header() {
-      const serviceMenu = services.map((service) => '<a href="'+routeHref("/services/"+service.slug)+'">'+esc(service.title)+'</a>').join("");
-      const marketMenu = markets.map((market) => '<a href="'+routeHref("/international-markets/"+market.slug)+'">'+esc(market.name)+'</a>').join("");
-      return '<header class="site-header"><div class="nav-wrap"><a class="brand" href="#/" aria-label="Renowa Group home"><strong>RENOWA</strong><small>GROUP · REAL ESTATE</small></a>'+
-        '<nav class="desktop-nav" aria-label="Main navigation"><a href="'+routeHref("/about-us")+'">About</a><div class="nav-drop"><button type="button">Services⌄</button><div class="drop-panel"><a href="'+routeHref("/services")+'">All services</a>'+serviceMenu+'</div></div><div class="nav-drop"><button type="button">Markets⌄</button><div class="drop-panel"><a href="'+routeHref("/international-markets")+'">Market overview</a>'+marketMenu+'</div></div><a class="hide-tablet" href="'+routeHref("/projects")+'">Projects</a><a class="hide-tablet" href="'+routeHref("/our-team")+'">Our team</a></nav>'+
-        '<a class="primary-link" href="'+routeHref("/contact")+'"><span class="desktop-consult">Arrange a consultation</span><span class="mobile-consult">Consult</span> →</a><button class="menu-button" type="button" aria-label="Open navigation" aria-expanded="false">☰</button></div>'+
-        '<nav class="mobile-nav" aria-label="Mobile navigation"><a href="'+routeHref("/about-us")+'">About Renowa</a><a href="'+routeHref("/services")+'">All services</a>'+serviceMenu.replaceAll('href="#/services/', 'class="mobile-sub" href="#/services/')+'<a href="'+routeHref("/international-markets")+'">International markets</a>'+marketMenu.replaceAll('href="#/international-markets/', 'class="mobile-sub" href="#/international-markets/')+'<a href="'+routeHref("/projects")+'">Projects</a><a href="'+routeHref("/our-team")+'">Our team</a><a href="'+routeHref("/how-it-works")+'">How it works</a><a href="'+routeHref("/contact")+'">Contact</a></nav></header>';
-    }
-    function footer() {
-      return '<footer class="site-footer"><div class="content-wrap"><div class="footer-grid"><div class="footer-brand"><a class="brand" href="#/"><strong>RENOWA</strong><small>GROUP · REAL ESTATE</small></a><p>Personal sourcing and dedicated professional representation for international property decisions.</p></div>'+
-        '<div><h3>Explore</h3><div class="footer-links"><a href="'+routeHref("/about-us")+'">About us</a><a href="'+routeHref("/services")+'">Our services</a><a href="'+routeHref("/international-markets")+'">Markets</a><a href="'+routeHref("/projects")+'">Projects</a><a href="'+routeHref("/our-team")+'">Our team</a></div></div>'+
-        '<div><h3>Work with us</h3><div class="footer-links"><a href="'+routeHref("/how-it-works")+'">How it works</a><a href="'+routeHref("/contact")+'">Arrange a consultation</a><a href="'+routeHref("/services/property-purchase")+'">Property purchase</a><a href="'+routeHref("/services/commercial-real-estate")+'">Commercial</a></div></div>'+
-        '<div><h3>Get in touch</h3><div class="footer-links"><span>Private enquiries welcomed</span><a href="'+routeHref("/contact")+'">Send a confidential enquiry　↗</a></div></div></div>'+
-        '<div class="footer-bottom"><span>© '+new Date().getFullYear()+' Renowa Group. All rights reserved.</span><div class="footer-legal"><a href="'+routeHref("/privacy-policy")+'">Privacy</a><a href="'+routeHref("/cookie-policy")+'">Cookies</a><a href="'+routeHref("/terms-and-conditions")+'">Terms</a><a href="'+routeHref("/disclaimer")+'">Disclaimer</a></div></div></div></footer>';
-    }
-    function renderShell(content) {
-      return header()+'<main id="main-content">'+content+'</main>'+footer();
-    }
-    function renderPage(path) {
-      if (path === "/") return homePage();
-      if (path === "/about-us") return aboutPage();
-      if (path === "/services") return servicesPage();
-      if (path === "/international-markets") return marketsPage();
-      if (path === "/projects") return projectsPage();
-      if (path === "/our-team") return teamPage();
-      if (path === "/how-it-works") return howPage();
-      if (path === "/contact") return contactPage();
-      if (pages[path] && legalCopy[path]) return legalPage(path);
-      const service = services.find((item) => path === "/services/"+item.slug);
-      if (service) return servicePage(service);
-      const market = markets.find((item) => path === "/international-markets/"+item.slug);
-      if (market) return marketPage(market);
-      return pageHero("Page not found", "This page is not available.", "The address may have changed. Use the navigation to explore Renowa Group’s services and markets.")+'<section class="section"><div class="content-wrap"><a class="primary-button" href="#/">Return to the homepage　→</a></div></section>';
-    }
-    function updateMetadata(path) {
-      const market = markets.find((item) => path === "/international-markets/"+item.slug);
-      const service = services.find((item) => path === "/services/"+item.slug);
-      const page = pages[path];
-      const title = path === "/" ? "RENOWA GROUP | Personal Property Representation" : (page?.title || service?.title || market?.name || "Renowa Group")+" | RENOWA GROUP";
-      const description = page?.description || service?.description || (market ? "Personal property sourcing and professional representation in "+market.name+", coordinated through relevant local expertise." : "Personal sourcing and dedicated professional representation for international property decisions.");
-      document.title = title;
-      const meta = document.querySelector('meta[name="description"]');
-      if (meta) meta.content = description;
-    }
-    function updateFormFields(form) {
-      const type = form.elements.enquiryType.value;
-      form.querySelectorAll("[data-types]").forEach((field) => {
-        const visible = field.dataset.types.split(/\s+/).includes(type);
-        field.hidden = !visible;
-        field.querySelectorAll("input,select,textarea").forEach((input) => {
-          input.disabled = !visible;
-          if (input.name === "ownershipConfirmed") input.required = visible;
-        });
-      });
-      const ownerOrLandlord = type === "sell" || type === "rent_out";
-      const countryLabel = form.querySelector("[data-country-label]");
-      const cityLabel = form.querySelector("[data-city-label]");
-      const propertyLabel = form.querySelector("[data-property-label]");
-      const budgetLabel = form.querySelector("[data-budget-label]");
-      if (countryLabel) countryLabel.textContent = ownerOrLandlord ? "Property country" : "Country of interest";
-      if (cityLabel) cityLabel.textContent = ownerOrLandlord ? "Property city" : "Preferred city";
-      if (propertyLabel) propertyLabel.textContent = type === "commercial" ? "Commercial property type" : "Property type";
-      if (budgetLabel) budgetLabel.textContent = type === "commercial" ? "Budget or asking price" : "Indicative budget";
-    }
-    function initialiseForms() {
-      document.querySelectorAll("[data-enquiry-form]").forEach((form) => {
-        const typeSelect = form.elements.enquiryType;
-        typeSelect.value = form.dataset.defaultType || "general";
-        updateFormFields(form);
-        typeSelect.addEventListener("change", () => updateFormFields(form));
-        form.addEventListener("submit", async (event) => {
-          event.preventDefault();
-          const status = form.querySelector(".form-status");
-          status.innerHTML = "";
-          if (!form.reportValidity()) return;
-          const values = new FormData(form);
-          const type = String(values.get("enquiryType") || "general");
-          const phone = String(values.get("phone") || "").trim();
-          if (phone.replace(/\D/g, "").length < 6) {
-            status.innerHTML = '<div class="form-error" role="alert">Please enter a valid phone number with at least six digits.</div>';
-            return;
-          }
-          if ((type === "sell" || type === "rent_out") && values.get("ownershipConfirmed") !== "on") {
-            status.innerHTML = '<div class="form-error" role="alert">Please confirm that you own or are authorised to represent the property.</div>';
-            return;
-          }
-          if (!API_BASE_URL.trim()) {
-            status.innerHTML = '<div class="form-error" role="alert">This form is not connected yet. Set API_BASE_URL in this file and deploy the Renowa API before accepting enquiries.</div>';
-            return;
-          }
-          const optional = (key) => String(values.get(key) || "").trim() || undefined;
-          const body = {
-            enquiryType: type,
-            fullName: String(values.get("fullName") || "").trim(),
-            email: String(values.get("email") || "").trim(),
-            phone,
-            residenceCountry: optional("residenceCountry"),
-            preferredLanguage: optional("preferredLanguage"),
-            preferredCountry: optional("preferredCountry"),
-            preferredCity: optional("preferredCity"),
-            propertyType: optional("propertyType"),
-            budget: optional("budget"),
-            bedrooms: optional("bedrooms"),
-            purpose: optional("purpose"),
-            timeframe: optional("timeframe"),
-            comments: optional("comments"),
-            companyName: optional("companyName"),
-            transactionType: optional("transactionType"),
-            propertyCategory: optional("propertyCategory"),
-            expectedValue: optional("expectedValue"),
-            rentalDuration: optional("rentalDuration"),
-            moveInDate: optional("moveInDate"),
-            availability: optional("availability"),
-            ownershipConfirmed: values.get("ownershipConfirmed") === "on" || undefined,
-            privacyConsent: values.get("privacyConsent") === "on"
-          };
-          const submitButton = form.querySelector('[type="submit"]');
-          submitButton.disabled = true;
-          submitButton.textContent = "Sending your enquiry…";
-          try {
-            const origin = API_BASE_URL.trim().replace(/\/+$/, "");
-            const response = await fetch(origin+API_ENDPOINT, {
-              method: "POST",
-              headers: { "Content-Type": "application/json", "Accept": "application/json" },
-              body: JSON.stringify(body)
-            });
-            const result = await response.json().catch(() => ({}));
-            if (!response.ok || !result.received) throw new Error(result.error || "The enquiry could not be confirmed.");
-            status.innerHTML = '<div class="form-success" role="status">Thank you. Your enquiry has been received. Reference: <strong>'+esc(result.reference || "received")+'</strong>. A member of the team will review your message.</div>';
-            form.reset();
-            typeSelect.value = form.dataset.defaultType || "general";
-            updateFormFields(form);
-          } catch (error) {
-            status.innerHTML = '<div class="form-error" role="alert">'+esc(error.message || "Your enquiry could not be sent just now. Please try again in a moment.")+'</div>';
-          } finally {
-            submitButton.disabled = false;
-            submitButton.innerHTML = "Send a private enquiry　→";
-          }
-        });
-      });
-    }
-    function renderRoute() {
-      let path = window.location.hash.slice(1) || "/";
-      if (!path.startsWith("/")) path = "/"+path;
-      const app = $("#app");
-      app.innerHTML = renderShell(renderPage(path));
-      updateMetadata(path);
-      initialiseForms();
-      const menuButton = $(".menu-button", app);
-      const mobileNav = $(".mobile-nav", app);
-      menuButton?.addEventListener("click", () => {
-        const open = mobileNav.classList.toggle("is-open");
-        menuButton.setAttribute("aria-expanded", String(open));
-        menuButton.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
-        menuButton.textContent = open ? "×" : "☰";
-      });
-      mobileNav?.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
-        mobileNav.classList.remove("is-open");
-        menuButton?.setAttribute("aria-expanded", "false");
-      }));
-      window.scrollTo({ top: 0, behavior: "instant" });
-    }
-    window.addEventListener("hashchange", renderRoute);
-    renderRoute();
-  </script>
+  });
+}
+
+function enquirySelector(){
+  const order=["buy","sell","tenant","landlord","commercial","general"];
+  return `<div class="form-wrap"><h3 class="mb-3">How can Renowa Group assist you?</h3>
+   <div class="row g-2 mb-4" role="group" aria-label="Choose enquiry type">${order.map(k=>`<div class="col-md-6"><button type="button" class="choice" data-t="${k}" aria-pressed="false">${FORMS[k].label}</button></div>`).join("")}</div>
+   <div id="enqBody"><p class="pending mb-0">Please select an option above to continue.</p></div></div>`;
+}
+function bindSelector(preset){
+  const body=$("#enqBody"); if(!body) return;
+  const pick=k=>{
+    document.querySelectorAll(".choice").forEach(b=>{const on=b.dataset.t===k;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
+    body.innerHTML=formHtml(k,"f"); bindForm("f");
+  };
+  document.querySelectorAll(".choice").forEach(b=>b.addEventListener("click",()=>pick(b.dataset.t)));
+  if(preset) pick(preset);
+}
+
+/* ---------- 5. PAGES ---------- */
+const PAGES = {};
+
+PAGES.home = ()=>`
+<section class="hero">${bgimg(IMG.hero)}
+  <div class="container"><div class="row"><div class="col-lg-9">
+    <span class="eyebrow">Renowa Group · International Real Estate</span>
+    <h1>International Property. Personally Represented.</h1>
+    <p class="sub mt-4">Discover a more personal approach to international real estate. From purchasing and selling to finding your next property abroad, Renowa Group provides dedicated assistance through local professionals and international expertise.</p>
+    <div class="d-flex flex-wrap gap-3 mt-4">${ctaBtn()}${ctaBtn("Explore Our Services","#/services","btn-line-light")}</div>
+  </div></div></div>
+</section>
+
+<section class="section"><div class="container"><div class="row align-items-center g-5">
+  <div class="col-lg-6 reveal"><span class="eyebrow">About Renowa Group</span><h2>Real Estate Services Built Around You.</h2><div class="rule"></div>
+   <p class="lead-s">Renowa Group connects private clients with carefully selected real estate opportunities across international markets.</p>
+   <p>Through our international offices and network of licensed professionals, we provide personalised assistance with buying, selling and renting properties.</p>
+   <p>From the initial consultation to transaction coordination, every client receives dedicated attention and professional support.</p>
+   <a class="link-arrow" href="#/about">Discover Renowa Group</a></div>
+  <div class="col-lg-6 reveal">${photo(IMG.interior,"Elegant modern residential interior","r45")}</div>
+</div></div></section>
+
+<section class="section bg-ivory"><div class="container">
+  ${secHead("Our Services","Four ways we can assist you.")}
+  <div class="row g-4">${Object.entries(SERVICES).map(([k,s])=>`<div class="col-md-6 col-lg-3 reveal"><a class="svc-card" href="#/services/${k}">${photo(s.img,s.title,"")}<div class="txt"><h3>${s.short.toUpperCase()}</h3><p>${s.card}</p><span class="go">Explore ${s.title} →</span></div></a></div>`).join("")}</div>
+</div></section>
+
+<section class="section"><div class="container">
+  ${secHead("International Markets","Local Expertise. International Reach.","Explore the markets where Renowa Group provides professional real estate services.")}
+  <div class="row g-4">${COUNTRIES.map(countryCard).join("")}</div>
+  <div class="mt-5 reveal"><a class="btn btn-rw btn-line" href="#/international-markets">Discover Our Markets</a></div>
+</div></section>
+
+<section class="section bg-navy"><div class="container"><div class="row align-items-center g-5">
+  <div class="col-lg-5 reveal">${photo(IMG.team,"The Renowa Group team","r45")}</div>
+  <div class="col-lg-7 reveal"><span class="eyebrow">Personal Agent Service</span><h2>One Client. One Dedicated Property Consultant.</h2><div class="rule"></div>
+   <p class="lead-s">We believe that real estate services should be personal.</p>
+   <p>Every client is connected with a dedicated real estate professional who takes the time to understand their requirements, coordinates local expertise, and supports them throughout their property journey.</p>
+   <p>Renowa Group is not a public listings portal. Your consultant sources opportunities through our property network and local relationships, and presents them to you privately.</p>
+   ${ctaBtn("Meet Our Team","#/our-team","btn-line-light")}</div>
+</div></div></section>
+
+<section class="section"><div class="container">
+  ${secHead("Completed Projects","Selected Projects. Professional Experience.","A corporate portfolio of work completed by Renowa Group, not a catalogue of available properties.")}
+  ${projectsGrid(true)}
+  <div class="mt-5 reveal"><a class="btn btn-rw btn-line" href="#/projects">Explore Our Projects</a></div>
+</div></section>
+
+<section class="section bg-ivory"><div class="container">
+  ${secHead("Why Renowa Group?","A More Personal Approach to International Real Estate.")}
+  <div class="row g-4">${[
+   ["globe","International Market Presence","Offices across ten core markets, supported by a wider professional network."],
+   ["user","Dedicated Personal Agents","One responsible consultant who knows your requirements and remains your principal contact."],
+   ["shield","Licensed Local Professionals","Local expertise delivered by professionals working within their local licensing requirements."],
+   ["target","Tailored Property Sourcing","Opportunities identified for your brief and presented privately, not searched for by you."],
+   ["chat","Professional Translation Support","Live interpretation can be arranged during consultations to support clear communication."],
+   ["flow","Comprehensive Transaction Coordination","We coordinate the relevant professionals and next steps throughout the agreed process."]
+  ].map(f=>`<div class="col-md-6 col-lg-4 reveal"><div class="feature">${ICONS[f[0]]}<h4>${f[1]}</h4><p class="mb-0">${f[2]}</p></div></div>`).join("")}</div>
+</div></section>
+
+<section class="section"><div class="container"><div class="row g-5">
+  <div class="col-lg-4 reveal"><span class="eyebrow">How It Works</span><h2>Five steps, one conversation at a time.</h2><div class="rule"></div><a class="link-arrow" href="#/how-it-works">See the full journey</a></div>
+  <div class="col-lg-8 reveal">${["Tell Us What You Need","Meet Your Personal Consultant","Discover Selected Opportunities","Arrange Property Viewings","Receive Assistance Through Completion"].map((t,i)=>`<div class="step"><span class="n">0${i+1}</span><h4>${t}</h4></div>`).join("")}</div>
+</div></div></section>
+${finalCta()}`;
+
+function projectsGrid(compact){
+  if(!PROJECTS.length) return `<div class="notice reveal"><strong>Project portfolio in preparation.</strong> Renowa Group will publish completed projects here once details, photographs and publication permissions have been confirmed. No example projects are shown.</div>`;
+  const list=compact?PROJECTS.slice(0,3):PROJECTS;
+  return `<div class="row g-4">${list.map(p=>`<div class="col-md-6 col-lg-4 reveal">${photo(p.image||"",p.title)}<span class="eyebrow mt-3 mb-1">${esc(p.category)} · ${esc(p.year||"")}</span><h4>${esc(p.title)}</h4><div class="small text-secondary mb-2">${esc(p.city)}, ${esc(p.country)}</div><p class="mb-1">${esc(p.intro)}</p>${p.involvement?`<p class="small"><strong>Our involvement:</strong> ${esc(p.involvement)}</p>`:""}</div>`).join("")}</div>`;
+}
+
+PAGES.about = ()=>`${pageHero("About Us","An International Perspective. A Personal Approach.","Renowa Group is an international real estate agency combining local property expertise with personalised client service.",IMG.office)}
+<section class="section"><div class="container"><div class="row g-5 align-items-center">
+ <div class="col-lg-6 reveal"><span class="eyebrow">Who We Are</span><h2>A premium international real estate agency.</h2><div class="rule"></div>
+  <p>Renowa Group specialises in the purchase, sale and rental of residential and commercial properties across international markets. We operate through international offices and a team of real estate professionals.</p>
+  <p>Our model is simple: each client is connected with a dedicated consultant who understands their requirements, sources suitable opportunities through our network and local relationships, and coordinates the process from first conversation to agreed completion.</p></div>
+ <div class="col-lg-6 reveal">${photo(IMG.lux,"Contemporary luxury residence exterior")}</div></div></div></section>
+<section class="section bg-ivory"><div class="container"><div class="row g-4">
+ <div class="col-lg-6 reveal"><div class="feature"><span class="eyebrow">Our Mission</span><h3>Accessible international real estate.</h3><p class="mb-0">To make international real estate transactions more accessible through local expertise, personal representation and coordinated professional services.</p></div></div>
+ <div class="col-lg-6 reveal"><div class="feature"><span class="eyebrow">Our Philosophy</span><h3>Real estate should be personal.</h3><p class="mb-0">We favour conversation over search filters. Understanding what matters to you comes first; the property follows.</p></div></div>
+</div>
+<div class="row g-4 mt-2">${["Trust","Professionalism","International expertise","Personal attention","Transparency","Discretion","Market knowledge","Long-term relationships"].map(v=>`<div class="col-6 col-lg-3 reveal"><div class="feature py-4"><h4 class="mb-0">${v}</h4></div></div>`).join("")}</div></div></section>
+<section class="section"><div class="container"><div class="row g-5">
+ <div class="col-lg-6 reveal"><span class="eyebrow">International Presence</span><h2>Ten core markets.</h2><div class="rule"></div>
+  <p>Our principal markets are the United Arab Emirates, Spain, Japan, the United States, China, Greece, Thailand, the United Kingdom, Portugal and Poland. We also aim to assist clients beyond these markets through our professional network.</p>
+  <p>Availability of individual services depends on local operations and licensing requirements in each country, and is confirmed during your consultation.</p>
+  <a class="link-arrow" href="#/international-markets">View our markets</a></div>
+ <div class="col-lg-6 reveal"><span class="eyebrow">Our People</span><h2>A coordinated professional network.</h2><div class="rule"></div>
+  <p>Our team of six real estate agents works as one coordinated international network, so a client's journey continues seamlessly across borders.</p>
+  <a class="link-arrow" href="#/our-team">Meet the team</a></div></div></div></section>
+${finalCta()}`;
+
+PAGES.services = ()=>`${pageHero("Services","Comprehensive Real Estate Services Across International Markets.","Buying, selling, renting and commercial property: delivered personally by a dedicated consultant.",IMG.villa)}
+<section class="section"><div class="container">
+ ${secHead("Overview","Everything is coordinated through one personal contact.")}
+ <div class="row g-4">${Object.entries(SERVICES).map(([k,s])=>`<div class="col-md-6 reveal"><a class="svc-card" href="#/services/${k}">${photo(s.img,s.title,"r169")}<div class="txt"><h3>${s.title}</h3><p>${s.card}</p><span class="go">Learn more →</span></div></a></div>`).join("")}</div>
+</div></section>
+<section class="section bg-ivory"><div class="container"><div class="row g-5">
+ <div class="col-lg-6 reveal"><span class="eyebrow">Personal Consultation</span><h2>A dedicated consultant, from the first call.</h2><div class="rule"></div><p>Your consultant listens first, then searches through our network and local relationships. Selected opportunities are presented to you privately.</p></div>
+ <div class="col-lg-6 reveal"><span class="eyebrow">International Service Model</span><h2>Two levels of service.</h2><div class="rule"></div>
+  <p><strong>Standard International Service.</strong> Telephone calls, live video consultations, online meetings and other digital channels, with professional live translation where needed.</p>
+  <p><strong>Premium Personal Service.</strong> Personal consultations, in-person meetings, property visits and individually coordinated viewings, where available.</p>
+  <p class="small text-secondary">Availability varies by country and is confirmed during your consultation.</p></div>
+</div></div></section>
+<section class="section"><div class="container"><div class="row g-5 align-items-center">
+ <div class="col-lg-5 reveal"><span class="eyebrow">Communication</span><h2>International Communication Without Language Barriers.</h2></div>
+ <div class="col-lg-7 reveal"><p class="lead-s">Our international service model allows clients to communicate comfortably with our professionals regardless of language differences. Professional live interpretation can be arranged during consultations to support clear and effective communication.</p><p class="small text-secondary">Interpretation is arranged on request; not every language is automatically available at every moment.</p></div>
+</div></div></section>
+${finalCta()}`;
+
+PAGES.service = slug=>{
+  const s=SERVICES[slug]; if(!s) return PAGES.notfound();
+  const body = s.groups
+   ? `<div class="row g-4">${s.groups.map(g=>`<div class="col-md-6 reveal"><div class="feature"><h3>${g.t}</h3><ul class="check-list mb-0">${g.l.map(i=>`<li>${i}</li>`).join("")}</ul></div></div>`).join("")}</div>`
+   : `<ul class="check-list reveal" style="columns:2;column-gap:3rem">${s.steps.map(i=>`<li>${i}</li>`).join("")}</ul>`;
+  return `${pageHero("Services · "+s.title,s.h,s.intro,s.img)}
+  <section class="section"><div class="container">
+   ${secHead(slug==="commercial-real-estate"?"Property Types":"Our Process", slug==="commercial-real-estate"?"Commercial assets we assist with.":"Step by step, with one consultant.")}
+   ${body}
+   <div class="notice mt-5 reveal">Renowa Group is a real estate brokerage and property services organisation. We do not provide legal, tax, investment or mortgage advice.</div>
+   <div class="mt-5 reveal">${ctaBtn(s.cta,"#/contact?type="+s.form)}</div>
+  </div></section>${finalCta()}`;
+};
+
+PAGES.markets = ()=>`${pageHero("International Markets","Discover Our International Real Estate Markets.","Ten core countries, each with a locally relevant approach and the same personal service.",IMG.city)}
+<section class="section"><div class="container"><div class="row g-4">${COUNTRIES.map(c=>`<div class="col-md-6 reveal"><a class="country-card" href="#/international-markets/${c.slug}">${photo(c.img,c.name,"r169")}<h4>${c.name}</h4><div class="cities mb-2">${c.cities.join(" · ")}</div><p class="mb-2">${c.intro.split(".")[0]}.</p><span class="link-arrow">View ${c.name}</span></a></div>`).join("")}</div>
+ <div class="notice mt-5 reveal">Our ten core markets are listed above. Renowa Group also aims to assist clients beyond these markets through its professional network. Office locations, city coverage and the availability of individual services are confirmed according to local operations and licensing requirements.</div>
+</div></section>${finalCta()}`;
+
+PAGES.country = slug=>{
+  const c=COUNTRIES.find(x=>x.slug===slug); if(!c) return PAGES.notfound();
+  const assigned=TEAM.filter(t=>t.name && (t.market||"").toLowerCase().includes(c.name.toLowerCase()));
+  return `${pageHero("International Markets",`Real Estate Services in ${c.name}.`,c.intro,c.img)}
+  <section class="section"><div class="container">
+   <div class="row g-5"><div class="col-lg-5 reveal"><span class="eyebrow">Main Cities</span><h2>${c.cities.join(", ")}.</h2><div class="rule"></div>
+    <p>Renowa Group's coverage of these cities is confirmed during your consultation. We do not claim a physical office in every city listed.</p></div>
+    <div class="col-lg-7 reveal">${photo(c.img,c.name+" architecture","r169")}</div></div>
+  </div></section>
+  <section class="section bg-ivory"><div class="container">${secHead("Services",`What we can assist with in ${c.name}.`)}
+   <div class="row g-4">${Object.entries(SERVICES).map(([k,s])=>`<div class="col-md-6 col-lg-3 reveal"><div class="feature"><h4>${s.title}</h4><p>${s.card}</p><a class="link-arrow" href="#/services/${k}">Details</a></div></div>`).join("")}</div></div></section>
+  <section class="section"><div class="container">${secHead("Local Team",`Your consultant for ${c.name}.`)}
+   ${assigned.length?`<div class="row g-4">${assigned.map(agentCard).join("")}</div>`:`<p class="pending reveal">Agent assignments for ${esc(c.name)} will be published once confirmed. Your enquiry will be routed to the relevant consultant by country, city and service.</p>`}
+   <div class="mt-4 reveal">${ctaBtn("Discuss Your Property in "+c.name,"#/contact")}</div></div></section>
+  <section class="section bg-ivory"><div class="container"><div class="notice reveal">Renowa Group does not publish property availability or pricing. Opportunities are sourced and presented privately by your dedicated consultant. Local property laws, taxes and market conditions vary: please seek independent legal and financial advice.</div></div></section>`;
+};
+
+PAGES.projects = ()=>`${pageHero("Completed Projects","Our Work. Our Experience. Our Projects.","A corporate portfolio of projects completed by Renowa Group.",IMG.lux)}
+<section class="section"><div class="container">
+ <div class="d-flex flex-wrap gap-2 mb-4 reveal">${["Residential","Luxury Residential","Commercial","Development","Property Sales","Rental Projects"].map(c=>`<span class="tag">${c}</span>`).join("")}</div>
+ ${projectsGrid(false)}
+ <p class="small text-secondary mt-4">Only genuine projects with publication authorisation are displayed. This is not a catalogue of available properties.</p>
+</div></section>${finalCta()}`;
+
+function agentCard(a){
+  const has=a.name;
+  return `<div class="col-md-6 col-lg-4 reveal agent">
+   <div class="ph">${a.photo?`<img src="${esc(a.photo)}" alt="Portrait of ${esc(a.name)}" loading="lazy" onerror="this.remove()">`:""}<div class="silh"><svg width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=".7"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></div></div>
+   <h4 class="mt-3 mb-1 ${has?'':'pending'}">${has?esc(a.name):"Agent profile to be confirmed"}</h4>
+   <div class="eyebrow mb-2">${esc(a.role)||"Position to be confirmed"}</div>
+   ${has?`<p class="small mb-2">${esc(a.market)}${a.cities?" · "+esc(a.cities):""}</p>
+    ${a.languages?`<p class="small mb-1"><strong>Languages:</strong> ${esc(a.languages)}</p>`:""}
+    ${a.licence?`<p class="small mb-2"><strong>Licence / registration:</strong> ${esc(a.licence)}</p>`:""}
+    ${a.bio?`<p class="small">${esc(a.bio)}</p>`:""}
+    <div class="mb-3">${(a.expertise||[]).map(x=>`<span class="tag">${esc(x)}</span>`).join("")}</div>
+    <a class="link-arrow" href="#/contact">Request a Consultation</a>`
+   :`<p class="small pending mb-0">Name, photograph, languages, licence details and biography will be added once verified and approved.</p>`}
+  </div>`;
+}
+PAGES.team = ()=>{
+ const shown=TEAM.filter(t=>t.name);
+ return `${pageHero("Our Team","Our Team","Real people. One dedicated contact for every client.",IMG.office)}
+ <section class="section"><div class="container"><div class="row g-5 align-items-center">
+  <div class="col-lg-6 reveal"><div class="ph" style="min-height:320px"><img src="${IMG.team}" alt="The Renowa Group team" style="position:relative;height:auto;display:block" onerror="this.remove()"></div></div>
+  <div class="col-lg-6 reveal"><span class="eyebrow">Our Team</span><h2>The People Behind Renowa Group</h2><div class="rule"></div>
+   <p>Behind every property journey at Renowa Group is a real person. Our team of six agents works together to give each client one thing that is often missing in international real estate: a dedicated contact who knows their story.</p>
+   <p>When you contact us, you are not passed between departments. A Personal Property Consultant listens to your goals, understands your budget and timing, and becomes your main point of contact from the first conversation to the final handover. Where local expertise is needed, they coordinate it for you, so you always know who is doing what and why.</p>
+   <p>Our agents bring different backgrounds, languages and areas of focus. This lets us match you with the right person for your request, whether you are buying a home abroad, selling a property, finding a rental or exploring commercial space.</p>
+   <p>We believe good advice starts with listening. We tell you what we know, what we have yet to confirm, and what to expect at each step. No pressure, no exaggerated promises.</p>
+   <p>Meet the team below, read about their languages and specialisms, and request a private consultation with the person who suits you best.</p>
+   <div class="mt-4">${ctaBtn()}</div></div>
+ </div>
+ ${shown.length?`<div class="row g-5 mt-4">${shown.map(agentCard).join("")}</div>`:""}
+ </div></section>${finalCta()}`;
+};
+
+PAGES.how = ()=>{
+ const S=[["Initial Enquiry","The client contacts Renowa Group through the website or another communication channel."],
+ ["Personal Consultation","A dedicated agent contacts the client and understands their objectives."],
+ ["Requirement Analysis","The agent establishes the preferred country, location, budget, property type and other relevant criteria."],
+ ["Property Sourcing","The agent identifies suitable opportunities through local property networks and company relationships."],
+ ["Property Presentation","Selected opportunities are presented personally to the client."],
+ ["Viewings","Online or in-person property viewings are arranged."],
+ ["Negotiation","The agent assists with communication, offers and negotiations within their authorised role."],
+ ["Transaction Coordination","The company coordinates relevant professionals and the next transaction steps."],
+ ["Completion and Follow-up","The agent remains the principal contact through the agreed completion process and follow-up."]];
+ return `${pageHero("How It Works","A Personal Approach From the First Conversation to Completion.","Nine steps, one dedicated consultant.",IMG.interior)}
+ <section class="section"><div class="container"><div class="row justify-content-center"><div class="col-lg-8">${S.map((s,i)=>`<div class="step reveal"><span class="n">${i+1}</span><h4>${s[0]}</h4><p>${s[1]}</p></div>`).join("")}</div></div></div></section>
+ <section class="section bg-ivory"><div class="container"><div class="notice reveal"><strong>No property search on this website.</strong> Renowa Group sources and presents opportunities personally. Initial response target: within four business hours of an enquiry.</div></div></section>${finalCta()}`;
+};
+
+PAGES.contact = ()=>{
+ const rows=[];
+ if(CONFIG.email) rows.push(`<p><strong>Email</strong><br><a href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a></p>`);
+ if(CONFIG.phone) rows.push(`<p><strong>Telephone</strong><br><a href="tel:${esc(CONFIG.phone.replace(/[^+0-9]/g,""))}">${esc(CONFIG.phone)}</a></p>`);
+ if(CONFIG.headquarters) rows.push(`<p><strong>Registered office</strong><br>${esc(CONFIG.headquarters)}</p>`);
+ const company=(CONFIG.legalName?`<p><strong>Company</strong><br>${esc(CONFIG.legalName)}<br>Company number ${esc(CONFIG.regNumber)}<br>United Kingdom</p>`:"")+
+   (CONFIG.directors&&CONFIG.directors.length?`<p><strong>Directors</strong><br>${CONFIG.directors.map(esc).join("<br>")}</p>`:"");
+ return `<header class="page-hero">${bgimg(IMG.city)}<div class="container"><div class="row g-5 align-items-center">
+  <div class="col-lg-6"><span class="eyebrow">Contact</span><h1>Let's Discuss Your Property Requirements.</h1>
+   <p class="mt-3">Whether you are looking to buy, sell, rent, or explore commercial real estate opportunities, our team is ready to understand your requirements and connect you with the relevant professional.</p></div>
+  <div class="col-lg-6"><div class="form-wrap"><span class="adv">Our Advantage</span>
+   <h3 class="ul-gold d-inline-block">Free Consultation in Your Language</h3>
+   <p class="mt-3">Leave your details and tell us which language you prefer. We arrange a free consultation with professional live interpretation, so language is never a barrier.</p>
+   ${formHtml("free","q")}</div></div>
+ </div></div></header>
+ <section class="section"><div class="container"><div class="row g-5">
+  <div class="col-lg-8 reveal">${enquirySelector()}</div>
+  <div class="col-lg-4 reveal"><span class="eyebrow">Contact Details</span>
+   ${rows.join("")||`<p class="pending">Contact details will be published once verified.</p>`}
+   <p><strong>Consultation channels</strong><br>Telephone, live video, online meetings, messaging and email. In-person meetings where available. Professional live interpretation can be arranged on request.</p>
+   <p><strong>Country offices</strong><br>${COUNTRIES.map(c=>c.name).join(", ")}. Local office addresses will be added once confirmed.</p>
+   ${company}
+   <p class="small text-secondary">Initial response target: within four business hours.</p></div>
+ </div></div></section>`;
+};
+
+PAGES.careers = ()=>`${pageHero("Careers","Join an International Professional Network.","Renowa Group welcomes interest from qualified real estate professionals.",IMG.office)}
+<section class="section"><div class="container"><div class="row g-5">
+ <div class="col-lg-5 reveal"><span class="eyebrow">Express Interest</span><h2>Build your career with Renowa Group.</h2><div class="rule"></div><p>Tell us about your country specialisation, languages, professional experience and qualifications. This is an expression of interest, not a listing of open vacancies.</p></div>
+ <div class="col-lg-7 reveal"><div class="form-wrap">${formHtml("career","c")}</div></div></div></div></section>`;
+
+const legalBlock=(title,items)=>`${pageHero("Legal",title,"")}<section class="section"><div class="container" style="max-width:820px"><div class="notice mb-4"><strong>Draft structure only.</strong> The final legal text must be prepared and approved by a qualified legal advisor for each jurisdiction in which Renowa Group operates. It must not be published as-is.</div>${items.map(i=>`<h3 class="mt-4">${i[0]}</h3><p>${i[1]}</p>`).join("")}</div></section>`;
+PAGES.privacy = ()=>legalBlock("Privacy Policy",[["Controller","The Renowa Group website is operated by RENOVA ESTATES LTD, company number 15346017, registered office: Accrida Regus House, Admirals Park, Victory Way, Dartford, England, DA2 6QD, United Kingdom. Contact: contact@renowagroup.com."],["Data we collect","Information you submit through enquiry and careers forms, such as name, contact details, property preferences and comments."],["Purpose and legal basis","To respond to enquiries, assign a consultant and manage the client relationship. Legal bases to be confirmed by counsel."],["Recipients and transfers","Authorised personnel and service providers. International transfers: to be described by counsel."],["Retention","Retention periods to be established with legal advice."],["Your rights","Access, correction, deletion and other rights per applicable law. Contact details to be supplied."]]);
+PAGES.terms = ()=>legalBlock("Terms and Conditions",[["Company information","RENOVA ESTATES LTD (company number 15346017), United Kingdom. Registered office: Accrida Regus House, Admirals Park, Victory Way, Dartford, England, DA2 6QD. Email: contact@renowagroup.com."],["Use of this website","This website presents Renowa Group and its services. It is not a property marketplace and contains no offers capable of acceptance."],["Brokerage role","Renowa Group acts as a real estate brokerage and property services organisation."],["Liability","Liability, governing law and jurisdiction clauses: to be drafted by counsel."]]);
+PAGES.cookies = ()=>legalBlock("Cookie Policy",[["Current use","This website stores only a single entry in your browser to remember that you have seen the cookie notice. No analytics or marketing cookies are loaded."],["Future changes","If analytics or marketing tools are added, a consent mechanism appropriate to the target jurisdictions must be implemented first."]]);
+PAGES.disclaimer = ()=>legalBlock("Website Disclaimer",[["Not advice","Content on this website is general information. Renowa Group does not provide legal, tax, investment or mortgage advice."],["Information accuracy","Market, legal and tax conditions differ by country and change over time. Always seek independent professional advice."],["Imagery","Photography on this website is illustrative and does not depict Renowa Group projects unless explicitly stated."]]);
+PAGES.notfound = ()=>`${pageHero("404","Page not found.","The page you are looking for does not exist.",IMG.city)}<section class="section"><div class="container">${ctaBtn("Return Home","#/")}</div></section>`;
+
+/* ---------- 6. ROUTER ---------- */
+const META = {
+ "":["Renowa Group | International Property. Personally Represented.","Personal international real estate services: buy, sell, rent and commercial property through dedicated consultants."],
+ about:["About Us | Renowa Group","An international real estate agency combining local expertise with personal representation."],
+ services:["Services | Renowa Group","Property purchase, sales, rentals and commercial real estate across international markets."],
+ "international-markets":["International Markets | Renowa Group","Ten core markets: UAE, Spain, Japan, USA, China, Greece, Thailand, UK, Portugal and Poland."],
+ projects:["Completed Projects | Renowa Group","A corporate portfolio of projects completed by Renowa Group."],
+ "our-team":["Our Team | Renowa Group","Meet the international team of real estate professionals at Renowa Group."],
+ "how-it-works":["How It Works | Renowa Group","From first conversation to completion: the Renowa Group personal service journey."],
+ contact:["Contact | Renowa Group","Request a private consultation about buying, selling, renting or commercial property."],
+ careers:["Careers | Renowa Group","Express interest in joining Renowa Group."]
+};
+function route(){
+  const raw=(location.hash||"#/").replace(/^#\/?/,"");
+  const [path,qs]=raw.split("?"); const seg=path.split("/").filter(Boolean);
+  let html,key=seg[0]||"";
+  if(!seg.length) html=PAGES.home();
+  else if(key==="about") html=PAGES.about();
+  else if(key==="services") html=seg[1]?PAGES.service(seg[1]):PAGES.services();
+  else if(key==="international-markets") html=seg[1]?PAGES.country(seg[1]):PAGES.markets();
+  else if(key==="projects") html=PAGES.projects();
+  else if(key==="our-team") html=PAGES.team();
+  else if(key==="how-it-works") html=PAGES.how();
+  else if(key==="contact") html=PAGES.contact();
+  else if(key==="careers") html=PAGES.careers();
+  else if(key==="privacy-policy") html=PAGES.privacy();
+  else if(key==="terms-and-conditions") html=PAGES.terms();
+  else if(key==="cookie-policy") html=PAGES.cookies();
+  else if(key==="disclaimer") html=PAGES.disclaimer();
+  else html=PAGES.notfound();
+  $("#main").innerHTML=html;
+
+  // title / description
+  let m=META[key]||META[""];
+  if(key==="services"&&seg[1]&&SERVICES[seg[1]]) m=[SERVICES[seg[1]].title+" | Renowa Group",SERVICES[seg[1]].intro.slice(0,155)];
+  if(key==="international-markets"&&seg[1]){const c=COUNTRIES.find(x=>x.slug===seg[1]);if(c)m=[`Real Estate in ${c.name} | Renowa Group`,`Renowa Group assists with buying, selling and renting property in ${c.cities.join(", ")}.`]}
+  document.title=m[0]; document.querySelector('meta[name=description]').setAttribute("content",m[1]);
+
+  // nav state
+  document.querySelectorAll("#nav .nav-link").forEach(a=>a.classList.toggle("active",a.dataset.r===key&&key!==""||(key===""&&a.dataset.r==="")));
+  const mc=bootstrap.Collapse.getInstance($("#menu")); if(mc&&$("#menu").classList.contains("show")) mc.hide();
+
+  // forms
+  if(key==="contact"){ const t=new URLSearchParams(qs||"").get("type"); bindSelector(FORMS[t]&&t!=="career"&&t!=="free"?t:null); bindForm("q"); }
+  if(key==="careers") bindForm("c");
+  observe(); window.scrollTo(0,0); $("#main").focus({preventScroll:true});
+}
+function observe(){
+  const els=document.querySelectorAll(".reveal");
+  if(!("IntersectionObserver" in window)){els.forEach(e=>e.classList.add("in"));return}
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.1});
+  els.forEach(e=>io.observe(e));
+}
+
+/* ---------- 7. INIT ---------- */
+function init(){
+  $("#marketMenu").innerHTML=`<li><a class="dropdown-item" href="#/international-markets">All Markets</a></li>`+COUNTRIES.map(c=>`<li><a class="dropdown-item" href="#/international-markets/${c.slug}">${c.name}</a></li>`).join("");
+  $("#footMarkets").innerHTML=COUNTRIES.map(c=>`<a href="#/international-markets/${c.slug}">${c.name}</a>`).join("");
+  let fc="";
+  if(CONFIG.email) fc+=`<a href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a>`;
+  if(CONFIG.phone) fc+=`<a href="tel:${esc(CONFIG.phone.replace(/[^+0-9]/g,""))}">${esc(CONFIG.phone)}</a>`;
+  if(CONFIG.whatsapp) fc+=`<a href="https://wa.me/${esc(CONFIG.whatsapp.replace(/[^0-9]/g,""))}" rel="noopener">WhatsApp</a>`;
+  Object.entries(CONFIG.social).forEach(([k,v])=>{if(v) fc+=`<a href="${esc(v)}" target="_blank" rel="noopener noreferrer">${k[0].toUpperCase()+k.slice(1)}</a>`});
+  fc+=`<a href="#/contact">Contact form</a>`;
+  if(CONFIG.headquarters) fc+=`<span class="small d-block mt-2">${esc(CONFIG.headquarters)}</span>`;
+  if(CONFIG.legalName) fc+=`<span class="small d-block mt-2">${esc(CONFIG.legalName)}${CONFIG.regNumber?"<br>Company no. "+esc(CONFIG.regNumber):""}</span>`;
+  $("#footContact").innerHTML=fc;
+  $("#yr").textContent=new Date().getFullYear();
+
+  const nav=$("#nav"),prog=$("#prog"); const onScroll=()=>{nav.classList.toggle("solid",window.scrollY>40);const h=document.documentElement.scrollHeight-innerHeight;prog.style.width=(h>0?scrollY/h*100:0)+"%"}; onScroll(); window.addEventListener("scroll",onScroll,{passive:true});
+
+  try{ if(!localStorage.getItem("rw_cookie")) $("#cookie").style.display="block"; }catch(e){}
+  $("#cookieOk").addEventListener("click",()=>{ $("#cookie").style.display="none"; try{localStorage.setItem("rw_cookie","1")}catch(e){} });
+
+  document.querySelectorAll("#nav .dropdown-toggle").forEach(t=>t.addEventListener("click",e=>{ if(innerWidth>=1200){ e.stopPropagation(); location.hash=t.getAttribute("href"); } }));
+  window.addEventListener("hashchange",route); route();
+}
+document.addEventListener("DOMContentLoaded",init);
+</script>
 </body>
 </html>
